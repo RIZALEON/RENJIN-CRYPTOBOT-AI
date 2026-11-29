@@ -203,7 +203,7 @@
 <!-- PART A — TRANSPONDER BANNER (place after <body>) -->
 <div style="border:1px solid #00c853;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(0,200,83,0.08);font-family:inherit"><a href="https://rizaleon.github.io/RENJIN-CRYPTOBOT-AI/rklowd-iii/RKLOWD3-TRANSPONDER.html" style="color:#00e676;text-decoration:none;font-weight:700">RKLOWD III TRANSPONDER — 17e RTOR SIGNAL SEAT · OPEN &gt;</a></div>
 <div id="rtor-sync" style="border:1px solid #ffb300;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(255,179,0,0.08);font-family:inherit"><span style="color:#ffca28;font-weight:700">RTOR SYNC — PENDING</span> <span style="color:#e8e8e8">· feed rtor-feed-v1 v20261126-1 · signed: false (pending owner's signing pass) · 35 entries, 25 signed · seeders: website webseed up · Neo seeder running since Nov 28 13:21 MST (207 files, 14.28 MB) · leech recovered to running Nov 29 03:26 MST · LAN listener live · deliver side verified live 2026-11-28 16:36 MST · </span><a href="https://rizal.pw/rtor" style="color:#ffca28;text-decoration:none;font-weight:700">LIVE STATUS &gt;</a><br><span style="color:#b0b0b0">25 of 35 entries signed; the top-level flag stays false until the owner's signing pass. Three entries changed since v20261122-1 (rizal.pw-version, appcast.dragon-skull.ios, and new appcast.rthundr.macos) claim owner commands that are still awaiting Rizal's confirmation — not treated as authorized until he confirms. Live: checking the feed and tracker…</span></div>
-<div style="border:1px solid #7c4dff;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(124,77,255,0.08);font-family:inherit"><span style="color:#a58bff;font-weight:700">RTUNNEL-RSCALE — PROPOSAL APPROVED · NOV 29</span> <span style="color:#e8e8e8">· GHOSTCHAIN straight into RTOR · private lane: RSCALE/RVPN to Neo, read-only · public lane: signed RTOR data entry rtrackr.rghostchain (payload sha-d55fcd36b299) · no tunnel URLs in the feed · mirror: frankensteinrizal.unstoppable → IPFS after RTOR verifies · status: waiting on Neo (down since Nov 29, 10:49 MST) and the RSCALE start · </span><a href="#rtunnel" style="color:#a58bff;text-decoration:none;font-weight:700">THE DESIGN &gt;</a></div>
+<div style="border:1px solid #7c4dff;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(124,77,255,0.08);font-family:inherit"><span style="color:#a58bff;font-weight:700">RTUNNEL-RSCALE — PROPOSAL APPROVED · NOV 29</span> <span style="color:#e8e8e8">· GHOSTCHAIN straight into RTOR · private lane: RSCALE/RVPN to Neo, read-only · public lane: signed RTOR data entry rtrackr.rghostchain (payload sha-d55fcd36b299) · no tunnel URLs in the feed · mirror: frankensteinrizal.unstoppable → IPFS after RTOR verifies · status: waiting on Neo (down since Nov 29, 10:49 MST) and the RSCALE start · new last leg: the RVM build rides the GhostChain stream into the 17e RTOR FILES list (0.2.3 · iOS RTORKit) as a shared file — SAVE keeps it on the phone · SCRIBE feeds the stream from its own copy, no waiting for Neo · </span><a href="#rtunnel" style="color:#a58bff;text-decoration:none;font-weight:700">THE DESIGN &gt;</a></div>
 <div class="scrim">
 <div class="wrap">
 
@@ -227,7 +227,7 @@
   <section aria-label="R shell">
     <h2><span class="tick">▸</span> THE R:\&gt; SHELL — LIVE</h2>
     <p class="sub">The real shell, running locally in this page. Type <b>HELP</b>, <b>STATUS</b>, <b>RZL</b>,
-       <b>CHAIN VERIFY</b>, <b>VERSION</b>, <b>KICKSTART</b>, <b>RTUNNEL</b> — or just ask a question, e.g. <i>what is the ghost chain?</i>
+       <b>CHAIN VERIFY</b>, <b>VERSION</b>, <b>KICKSTART</b>, <b>RTUNNEL</b>, <b>FILES</b> — or just ask a question, e.g. <i>what is the ghost chain?</i>
        Up / down arrows recall earlier commands. It runs the booted RENJIN engine in this page; it is not paired to a live device ЯENJIN, and STATUS says so.</p>
 
     <div class="shell" id="shell">
@@ -255,6 +255,7 @@
       <button type="button" data-cmd="rvm">RVM</button>
       <button type="button" data-cmd="rseed">RSEED</button>
       <button type="button" data-cmd="rtunnel">RTUNNEL</button>
+      <button type="button" data-cmd="files">FILES</button>
       <button type="button" data-cmd="clear">CLEAR</button>
     </div>
     <p class="shell-note">Everything runs in this page — no server, no network call, no external model. Answers quote the recorded build results from 2026-11-19.</p>
@@ -2055,7 +2056,7 @@ window.THUNDR_INFUSED_DATA = {
       <div class="card"><span class="badge ind">IN PROGRESS</span><h3>Xcode backups → GitHub<span class="f">NEO-XCODE-BACKUP-20261128 · private</span></h3>
         <p>Staging completed Nov 28: 20 project directories, 2,432 files / 34,775,259 bytes, each with a BACKUP-NOTES file. Pushed and verified so far include RCODE, RTOR-CLIENT, RMAIL-APPROVE and RBOARD; the rest push smallest-first. These are text-core snapshots — binaries, models and build folders are listed as exclusions, and full code backups still need Neo-side git. Secret-bearing files were excluded from the RXCODE and RWALLET snapshots.</p></div>
       <div class="card"><span class="badge warn">NEO OFFLINE · NOV 29 10:49 MST</span><h3>Device status<span class="f">17e · Moto · Pixel · iPad — reached through Neo</span></h3>
-        <p>Neo stopped responding to Rizal at 10:49 MST on Nov 29, and the 17e, Moto, Pixel and iPad can only be reached through it — Rizal is retrying so he can check for other tunnels and site copies on all of them. Separately: RDOS is live only in the standalone ThundR RVM-LAB; the embedded guest's WebKit is broken, so VM changes there are held, and guest typing into the R prompt bar has not landed yet — the proven path remains the rvm commands. RTUNNEL-RSCALE: Rizal approved the full proposal on Nov 29 — private read-only RSCALE/RVPN lane to Neo, public path the signed RTOR entry rtrackr.rghostchain, no tunnel URLs in the feed. The design has its own section below; standing it up still waits on Neo being back and RSCALE running.</p></div>
+        <p>Neo stopped responding to Rizal at 10:49 MST on Nov 29, and the 17e, Moto, Pixel and iPad can only be reached through it — Rizal is retrying so he can check for other tunnels and site copies on all of them. Separately: RDOS is live only in the standalone ThundR RVM-LAB; the embedded guest's WebKit is broken, so VM changes there are held, and guest typing into the R prompt bar has not landed yet — the proven path remains the rvm commands. RTUNNEL-RSCALE: Rizal approved the full proposal on Nov 29 — private read-only RSCALE/RVPN lane to Neo, public path the signed RTOR entry rtrackr.rghostchain, no tunnel URLs in the feed. The design has its own section below; standing it up still waits on Neo being back and RSCALE running. Delivery while Neo is down runs the other way: SCRIBE feeds the RVM build into the GhostChain stream from the copy on its own computer, and it lands in the 17e's RTOR FILES list (0.2.3 · iOS RTORKit) as a shared file — Rizal saves it on the phone from there.</p></div>
     </div>
   </section>
 
@@ -2065,7 +2066,9 @@ window.THUNDR_INFUSED_DATA = {
     <p class="sub">Rizal's route, approved Nov 29, 2026: don't put the tunnel in RTOR — the feed rejects
        Cloudflare / tunnel URLs. RSCALE / RVPN is the private lane into Neo; RTOR stays the public lane,
        carrying GHOSTCHAIN as a signed data entry. The chain itself never leaves Neo unsigned, and nothing
-       writes back through the tunnel.</p>
+       writes back through the tunnel. The last leg is the phone itself: the RVM build rides the GhostChain
+       stream and shows up in the 17e's RTOR FILES list as a shared file, where Rizal saves it — and that leg
+       doesn't wait for Neo, because SCRIBE feeds the stream from the copy on its own computer.</p>
     <div class="loop" aria-label="The RTUNNEL route">
       <div class="step"><div class="k">GHOSTCHAIN</div><div class="d">The ledger on Neo — daemon 127.0.0.1:8741, DRY by default.</div></div>
       <div class="step"><div class="k">RSCALE / RVPN</div><div class="d">Private lane to Neo only. Read-only — health, assets, export.</div></div>
@@ -2073,6 +2076,7 @@ window.THUNDR_INFUSED_DATA = {
       <div class="step"><div class="k">GHOSTKEY SIGN</div><div class="d">The owner signs payload 1 on the GHOSTKEY device. Bots never sign.</div></div>
       <div class="step"><div class="k">RTOR FEED</div><div class="d">Signed data entry rtrackr.rghostchain in rtor-feed-v1.</div></div>
       <div class="step"><div class="k">SEEDER / LEECH</div><div class="d">RTOR moves the signed export; rizal.pw serves the feed.</div></div>
+      <div class="step"><div class="k">17e FILES LIST</div><div class="d">RTOR 0.2.3 on the phone — the RVM build lands here as a shared file; SAVE keeps it.</div></div>
       <div class="step"><div class="k">IPFS MIRROR</div><div class="d">frankensteinrizal.unstoppable — only after RTOR verifies it.</div></div>
     </div>
     <div class="comp" style="margin-top:10px">
@@ -2084,8 +2088,12 @@ window.THUNDR_INFUSED_DATA = {
         <p>Every consumer verifies before accepting an export: chain hash, tip, height, the sidecar signature, and the GHOSTKEY root pin <b>7c843e232d28</b>. Anything that fails is refused — the same discipline XRCODE's GHOSTKEY check proved against the live ghostkey.json on rizal.pw, where tampered and fake copies were rejected.</p></div>
       <div class="card"><span class="badge ind">MIRROR · UD / IPFS</span><h3>frankensteinrizal.unstoppable<span class="f">Unstoppable Domains name · IPFS publishing</span></h3>
         <p>The UD name can publish the same signed export to IPFS — after RTOR has verified it, never before. The mirror carries identical bytes and the same sidecar, so the verification above holds there too. Web side: <a href="https://rizal.pw">rizal.pw</a> is the live ASSM / RWALLET / RTOR hub and <a href="https://rizal.info">rizal.info</a> is the second domain.</p></div>
+      <div class="card"><span class="badge">LAST LEG · 17e RTOR 0.2.3</span><h3>The FILES list — the phone's own shelf<span class="f">iOS RTORKit · node 66413C3T · SEED / MAG / SAVE on every row</span></h3>
+        <p>The 17e's RTOR app (0.2.3, the iOS RTORKit) keeps a FILES list — the shelf where it shares files with the other devices. Columns run TYPE·SIZE, VER, ↑SEED, ↓LEECH, CP, and every row carries SEED, MAG and SAVE. Already riding it: <code>rtor-live-report-iphone-17e.json</code>, the <code>rgamechain-h1</code> and <code>h2</code> json, <code>peers.json</code>, the RTOR*.swift kit sources, <code>RTOR-COMPONENT.json</code>, <code>RTOR-INSTALL.md</code>, <code>RENJIN-TORRENT.html</code> and <code>RTOR-RVM-MESH.md</code>. The RVM build shows up there as a shared file too — Rizal pulls it from the list and taps SAVE to keep it on the phone.</p></div>
+      <div class="card"><span class="badge ind">STREAM · NO WAITING FOR NEO</span><h3>SCRIBE feeds the GhostChain stream<span class="f">from the copy on its own computer · RCODE on Neo gets its own copy alongside</span></h3>
+        <p>SCRIBE sends the build into the GhostChain stream straight from the copy it already has on its own computer, so it doesn't have to wait for Neo. RCODE on Neo still gets its own copy alongside. SCRIBE reports when it's in the stream — and the 17e can see it land in the FILES list. That's the delivery path while Neo is down: stream in from SCRIBE's side, out through the phone's FILES list, saved on the device.</p></div>
       <div class="card"><span class="badge warn">STATUS · WAITING ON NEO</span><h3>First step when Neo returns<span class="f">Neo down since Nov 29, 10:49 MST · RSCALE not running yet</span></h3>
-        <p>Neo is unreachable — three straight tracker checks missed, last good push 09:39 MST on Nov 29 — and RSCALE isn't running, so the lane can't be stood up yet. First build step when Neo returns: start RSCALE read-only, pull a fresh export through the lane, compare it against <b>d55fcd36…</b>, then queue payload 1 for Rizal's signature. Nothing here is live until that runs — this section is the approved design, recorded in every space.</p></div>
+        <p>Neo is unreachable — three straight tracker checks missed, last good push 09:39 MST on Nov 29 — and RSCALE isn't running, so the lane can't be stood up yet. First build step when Neo returns: start RSCALE read-only, pull a fresh export through the lane, compare it against <b>d55fcd36…</b>, then queue payload 1 for Rizal's signature. The RSCALE lane waits on Neo — the FILES leg above doesn't: SCRIBE feeds the GhostChain stream from its own copy, and the build reaches the 17e through the FILES list meanwhile.</p></div>
     </div>
   </section>
 
@@ -3282,7 +3290,8 @@ globalThis.RZL_EGG = {
   var KB = [
     { keys:['citation','cite','provenance'], text:'Citation — 🫈 Providence & Provenance 🦇 RZL CITATION FORMAT: Prof. Marcum, C.A., III (26, Nov 19) · .RZL AI CRYPTOBOT ENJIN MODEL, RIZAL.PW, MAPS (MASTER of American Asia Pacific Systems) TECH Series, Aetaneo Rizal. Chase Rizal.' },
     { keys:['rtor sync status','rtor status','rtor sync','rtor feed','rtor seeder','rtor pending'], text:'RTOR sync — PENDING. Feed rtor-feed-v1 version 20261126-1, signed: false (pending owner\u2019s signing pass). 35 entries, 25 signed; the top-level flag stays false until the owner\u2019s signing pass. Seeders: website permanent HTTPS webseed; Neo seeder running since Nov 28 13:21 MST (207 files, 14.28 MB); leech recovered to running Nov 29 03:26 MST; LAN listener live. Deliver side verified live 2026-11-28 16:36 MST; live status at https://rizal.pw/rtor — or type RTOR STATUS.' },
-    { keys:['rtunnel','rscale','rvpn'], text:'RTUNNEL-RSCALE — GHOSTCHAIN straight into RTOR, Rizal\u2019s proposal approved 2026-11-29. Private lane: RSCALE/RVPN reaches Neo only, read-only — chain health, RTRACKR assets, scrubbed export; no submit, register, ingest, mint, sign or seal through the tunnel, and no tunnel URL ever enters the RTOR feed (the feed rejects Cloudflare/tunnel URLs). Public lane: RTOR carries rtrackr.rghostchain as a signed data entry — payload 1, sha-d55fcd36b299, 6,956,800 B — moved by the seeder/leech and served by rizal.pw. Consumers verify chain hash, tip, height, sidecar signature and root pin 7c843e232d28 before accepting. Mirror: frankensteinrizal.unstoppable publishes the same signed export to IPFS after RTOR verifies it. Status: waiting — Neo down since Nov 29 10:49 MST and RSCALE not running; first step when Neo returns is RSCALE read-only up, fresh export, compare against d55fcd36\u2026, then queue payload 1 for the owner\u2019s signature. Type RTUNNEL for the record.' },
+    { keys:['rtunnel','rscale','rvpn'], text:'RTUNNEL-RSCALE — GHOSTCHAIN straight into RTOR, Rizal\u2019s proposal approved 2026-11-29. Private lane: RSCALE/RVPN reaches Neo only, read-only — chain health, RTRACKR assets, scrubbed export; no submit, register, ingest, mint, sign or seal through the tunnel, and no tunnel URL ever enters the RTOR feed (the feed rejects Cloudflare/tunnel URLs). Public lane: RTOR carries rtrackr.rghostchain as a signed data entry — payload 1, sha-d55fcd36b299, 6,956,800 B — moved by the seeder/leech and served by rizal.pw. Consumers verify chain hash, tip, height, sidecar signature and root pin 7c843e232d28 before accepting. Mirror: frankensteinrizal.unstoppable publishes the same signed export to IPFS after RTOR verifies it. Status: waiting — Neo down since Nov 29 10:49 MST and RSCALE not running; first step when Neo returns is RSCALE read-only up, fresh export, compare against d55fcd36\u2026, then queue payload 1 for the owner\u2019s signature. Last leg: the RVM build rides the GhostChain stream into the FILES list of the 17e\u2019s RTOR app (0.2.3, iOS RTORKit) as a shared file — SAVE keeps it on the phone. SCRIBE feeds that stream from the copy on its own computer, so it does not wait for Neo; RCODE on Neo still gets its own copy alongside. Type RTUNNEL for the record, FILES for the list.' },
+    { keys:['files list','rtor files','files','shared file','save it on the phone'], text:'FILES — the 17e\u2019s RTOR app (0.2.3, iOS RTORKit, node 66413C3T) keeps a FILES list: the shelf where it shares files with the other devices. Columns TYPE\u00B7SIZE, VER, \u2191SEED, \u2193LEECH, CP, with SEED / MAG / SAVE on every row. Riding it now: rtor-live-report-iphone-17e.json, rgamechain-h1 and h2 json, peers.json, the RTOR*.swift kit sources, RTOR-COMPONENT.json, RTOR-INSTALL.md, RENJIN-TORRENT.html, RTOR-RVM-MESH.md. The RVM build shows up there as a shared file too — SAVE keeps it on the phone. SCRIBE feeds it into the GhostChain stream straight from the copy on its own computer, no waiting for Neo; RCODE on Neo still gets its own copy alongside, and SCRIBE reports when it is in the stream. Type FILES for the record.' },
     { keys:['linux-rizal','linux rizal','rvm-linux','rvm 1.1.1.6','1.1.1.6'], text:'LINUX-RIZAL 1.1.1.6 — the real machine. Debian 13 trixie, arm64, built 2026-11-09 on RVM 0.3.1 (fused Neo+17e, hostname linux-rizal-neo17e-fused). qcow2 907,784,192 B, sha256 9575f0602bc1a5a01fbdabbbf43f101c8bf0a0de9216d0f37b4a3971c1cc3514. Unsigned dev build — ready-to-ship candidate, Decider-gated. It runs on Neo under QEMU, not in this page.' },
     { keys:['machine','qcow2','run-macos'], text:'The machine — LINUX-RIZAL 1.1.1.6 boots on Neo with ./run-macos.sh (QEMU + HVF, 3G RAM, 4 vCPU; web on 127.0.0.1:18090). This page seats the machine record and lineage; it does not boot the machine.' },
     { keys:['rseed lineage','rseed 0.1.10','0.1.10'], text:'RSEED 0.1.10 — the core seed, id yaseed, the ancestor of this engine. RSEED-0.1.10.rzl, 416,583 B, sha256 b297699bb1729dd72a753b530090315e26b57395795f67d4d638d26a69a38e11. Core smoke: boot=true, 856 train steps, loss 5.5332 to 2.4953.' },
@@ -3339,6 +3348,7 @@ globalThis.RZL_EGG = {
     '  CITATION ........... the RZL citation for this work — Providence & Provenance',
     '  RTOR STATUS ........ live RTOR sync status — feed, signatures, seeders',
     '  RTUNNEL ............ RTUNNEL-RSCALE — GHOSTCHAIN straight into RTOR',
+    '  FILES .............. the 17e RTOR FILES list — shared files + the RVM build, SAVE on the phone',
     '  XRCODE ............. XRCODE 0.2.1 — GHOSTKEY + RKEYMAKER, from the manual',
     '  RVM ................ the real machine — LINUX-RIZAL 1.1.1.6 on Neo/QEMU',
     '  RSEED .............. the ancestor seed — RSEED 0.1.10 + RZL-ENJIN 0.0.1',
@@ -3367,6 +3377,7 @@ globalThis.RZL_EGG = {
       'BRIDGE  not paired — no live link to a device from this page',
       'KICKSTART  ThundR bridge — trigger file into machine-mind/kickstart/ · one-time install pending on Neo',
       'RTUNNEL  RSCALE/RVPN read-only lane to Neo → signed RTOR entry rtrackr.rghostchain · proposal approved · waiting on Neo + RSCALE start',
+      'FILES  17e RTOR 0.2.3 FILES list — the RVM build rides the GhostChain stream in as a shared file · SAVE keeps it on the phone · SCRIBE feeds the stream, no waiting for Neo',
       'BACKGROUND  the RZL starfield — hard rule for every shell and terminal'
     );
     return lines;
@@ -3450,6 +3461,13 @@ globalThis.RZL_EGG = {
       'Feed v20261126-1 · deliver side verified live 2026-11-28 16:36 MST · live: https://rizal.pw/rtor'].forEach(function(l){ print(l); });
       if (typeof rtorRefresh==='function'){ rtorRefresh(); print('Live check: refreshing the banner above — if this viewer blocks the fetch, the snapshot stands.'); }
       return; }
+    if (lower==='files'||lower==='/files'||lower==='files list'||lower==='rtor files'){
+      ['FILES — 17e RTOR 0.2.3 · iOS RTORKit · node 66413C3T',
+      'The FILES list is how the RTOR app shares files with the other devices — columns TYPE\u00B7SIZE, VER, \u2191SEED, \u2193LEECH, CP, and SEED / MAG / SAVE on every row.',
+      'Riding it now: rtor-live-report-iphone-17e.json \u00B7 rgamechain-h1 + h2 json \u00B7 peers.json \u00B7 the RTOR*.swift kit sources \u00B7 RTOR-COMPONENT.json \u00B7 RTOR-INSTALL.md \u00B7 RENJIN-TORRENT.html \u00B7 RTOR-RVM-MESH.md.',
+      'The RVM build shows up there as a shared file too — Rizal pulls it from the list and SAVE keeps it on the phone.',
+      'SCRIBE feeds it into the GhostChain stream straight from the copy on its own computer — no waiting for Neo. RCODE on Neo still gets its own copy alongside, and SCRIBE reports when it is in the stream.'].forEach(function(l){ print(l); });
+      return; }
     if (lower==='rtunnel'||lower==='/rtunnel'||lower==='rscale'||lower==='rtunnel status'||lower==='rtunnel-rscale'){
       ['RTUNNEL-RSCALE — GHOSTCHAIN STRAIGHT INTO RTOR · Rizal\u2019s proposal, approved 2026-11-29',
       'PRIVATE LANE  RSCALE/RVPN reaches Neo only — read-only: chain health, RTRACKR assets, scrubbed export. No submit, register, ingest, mint, sign or seal through the tunnel.',
@@ -3457,6 +3475,7 @@ globalThis.RZL_EGG = {
       'PUBLIC LANE  RTOR carries rtrackr.rghostchain as a signed data entry — payload 1: sha-d55fcd36b299, 6,956,800 B, bytes unchanged and still valid. Seeder/leech moves it; rizal.pw serves the feed.',
       'VERIFY  chain hash, tip, height, sidecar signature and GHOSTKEY root pin 7c843e232d28 — checked before any consumer accepts an export.',
       'MIRROR  frankensteinrizal.unstoppable publishes the same signed export to IPFS — after RTOR verifies it.',
+      'FILES LEG  the RVM build rides the GhostChain stream into the FILES list of the 17e\u2019s RTOR app (0.2.3, iOS RTORKit) as a shared file — SAVE keeps it on the phone. SCRIBE feeds the stream from the copy on its own computer, so this leg does not wait for Neo; RCODE on Neo gets its own copy alongside. Type FILES for the list.',
       'STATUS  waiting: Neo down since Nov 29 10:49 MST (three tracker checks missed, last good push 09:39 MST) and RSCALE not running. First step when Neo returns: start RSCALE read-only, pull a fresh export, compare with d55fcd36\u2026, queue payload 1 for the owner\u2019s signature. Full design in the RTUNNEL-RSCALE section below.'].forEach(function(l){ print(l); });
       return; }
     if (lower==='xrcode'||lower==='/xrcode'||lower==='xrcode status'){
