@@ -227,7 +227,7 @@
   <section aria-label="R shell">
     <h2><span class="tick">▸</span> THE R:\&gt; SHELL — LIVE</h2>
     <p class="sub">The real shell, running locally in this page. Type <b>HELP</b>, <b>STATUS</b>, <b>RZL</b>,
-       <b>CHAIN VERIFY</b>, <b>VERSION</b>, <b>KICKSTART</b>, <b>RTUNNEL</b>, <b>FILES</b> — or just ask a question, e.g. <i>what is the ghost chain?</i>
+       <b>CHAIN VERIFY</b>, <b>VERSION</b>, <b>KICKSTART</b>, <b>RTUNNEL</b>, <b>FILES</b>, <b>PACKAGES</b> — or just ask a question, e.g. <i>what is the ghost chain?</i>
        Up / down arrows recall earlier commands. It runs the booted RENJIN engine in this page; it is not paired to a live device ЯENJIN, and STATUS says so.</p>
 
     <div class="shell" id="shell">
@@ -256,6 +256,7 @@
       <button type="button" data-cmd="rseed">RSEED</button>
       <button type="button" data-cmd="rtunnel">RTUNNEL</button>
       <button type="button" data-cmd="files">FILES</button>
+      <button type="button" data-cmd="packages">PACKAGES</button>
       <button type="button" data-cmd="clear">CLEAR</button>
     </div>
     <p class="shell-note">Everything runs in this page — no server, no network call, no external model. Answers quote the recorded build results from 2026-11-19.</p>
@@ -2097,6 +2098,22 @@ window.THUNDR_INFUSED_DATA = {
     </div>
   </section>
 
+  <!-- ================= PACKAGES — ADDED NOV 29 ================= -->
+  <section id="packages" aria-label="Packages added to the space">
+    <h2><span class="tick">▸</span> PACKAGES — ADDED TO THE SPACE · NOV 29</h2>
+    <p class="sub">Three files Rizal handed over on Nov 29, 2026, filed here as records — names, sizes and
+       hashes, so any copy can be checked against them. The files themselves stay where Rizal holds them;
+       nothing on this shelf sends notifications.</p>
+    <div class="comp">
+      <div class="card"><span class="badge warn">PRIVATE · NOT HOSTED HERE</span><h3>XRCODE-0.2.1-hybrid-package.zip<span class="f">4,818,312 B · sha256 72f18c1e… · 334 files</span></h3>
+        <p>The updated XRCODE package with the GO installer and the source code added. Inside: <code>packages/install-xrcode-GO.sh</code> — it checks the package checksums, then runs the real install with <code>--go</code>; it still doesn't switch on the background service automatically — plus <code>xrcode_0.2.1-hybrid_arm64.deb</code> and the matching tar.gz. <code>source/</code> holds 243 files: XRCODE's own code, the hybrid server and interface, the GHOSTKEY verifier, RKEYMAKER, the seats, the tests, the build tools, and the RCODE 42.9.5 source it builds on. Left out on purpose: <code>store-v3.json</code> (it holds the RENJIN seed), the vendor reference copies and the built output. The scan found no private keys or seeds — the one match was RCODE's own private-key detector pattern, which isn't a key. Three RCODE network files do contain Rizal's LAN addresses, so the zip stays private: recorded here, never hosted on this page or any public repo or site. Full sha256: <code>72f18c1e67af16510e298517e5a78e7c73849790eb3af2745777140c721aaebc</code>.</p></div>
+      <div class="card"><span class="badge ind">MANUAL · PDF</span><h3>XRCODE-USER-MANUAL — the manual PDF<span class="f">770,182 B · sha256 3db8a3d5… · the 14-page manual</span></h3>
+        <p>The full XRCODE 0.2.1-hybrid manual as a PDF — the same manual that ships inside the zip (<code>manual/XRCODE-USER-MANUAL.pdf</code>, with the editable Markdown beside it). It sticks to what's actually built and marks every item working, stub, spec, needs-go or refused; §11 is ЯSCRIBE's 72-item RVM inventory, and the RTUNNEL package hash is in it. It contains no secrets. Full sha256: <code>3db8a3d50041ab1d7174d5fbfa6a0f89d354aa1441a5896fe7272702b4055a8c</code>.</p></div>
+      <div class="card"><span class="badge">HANDOFF · FOR THE OTHER SIDE</span><h3>RTUNNEL_RSCALE_package.md<span class="f">5,027 B · sha256 9e9def7e… · dated 2026-11-29</span></h3>
+        <p>The RTUNNEL-RSCALE-GHOSTCHAIN→RTOR handoff package — the document Rizal gives to the other side: the goal, the verified facts to build from, the private-lane / public-lane proposal, the verification gates, the 12-step implementation checklist, the hard rules and the current blockers. Its design is the <a href="#rtunnel">RTUNNEL-RSCALE section</a> above; a copy also rides inside the XRCODE zip at <code>manual/rtunnel/</code>, next to the PDF rendering of the same handoff. Status line in the package itself: proposal direction approved by Rizal — not an implementation GO by itself. Full sha256: <code>9e9def7e9134f6a72f67c770c62633c71296efa7301609e6162934922cee5262</code>.</p></div>
+    </div>
+  </section>
+
   <!-- ================= GAMEPLAN ================= -->
   <section aria-label="Gameplan">
     <h2><span class="tick">▸</span> GAMEPLAN — PHASES 0–5</h2>
@@ -2117,6 +2134,7 @@ window.THUNDR_INFUSED_DATA = {
     Creator: Chase Rizal · GitHub: RIZALEON. This page is a snapshot of that record; the shell in it runs entirely locally.
     Field update (XRCODE 0.2.1, RVM inventory, sites, RFONT, lessons 006–012, backups, device status) added 2026-11-29.
     RTUNNEL-RSCALE section (GHOSTCHAIN straight into RTOR — private RSCALE/RVPN lane, signed RTOR entry, UD/IPFS mirror) added 2026-11-29 on Rizal's approval.
+    PACKAGES shelf (XRCODE 0.2.1-hybrid package zip, the manual PDF, and the RTUNNEL handoff package — records and hashes only; the zip itself stays private and unhosted) added 2026-11-29.
   </footer>
 
 </div>
@@ -3292,6 +3310,7 @@ globalThis.RZL_EGG = {
     { keys:['rtor sync status','rtor status','rtor sync','rtor feed','rtor seeder','rtor pending'], text:'RTOR sync — PENDING. Feed rtor-feed-v1 version 20261126-1, signed: false (pending owner\u2019s signing pass). 35 entries, 25 signed; the top-level flag stays false until the owner\u2019s signing pass. Seeders: website permanent HTTPS webseed; Neo seeder running since Nov 28 13:21 MST (207 files, 14.28 MB); leech recovered to running Nov 29 03:26 MST; LAN listener live. Deliver side verified live 2026-11-28 16:36 MST; live status at https://rizal.pw/rtor — or type RTOR STATUS.' },
     { keys:['rtunnel','rscale','rvpn'], text:'RTUNNEL-RSCALE — GHOSTCHAIN straight into RTOR, Rizal\u2019s proposal approved 2026-11-29. Private lane: RSCALE/RVPN reaches Neo only, read-only — chain health, RTRACKR assets, scrubbed export; no submit, register, ingest, mint, sign or seal through the tunnel, and no tunnel URL ever enters the RTOR feed (the feed rejects Cloudflare/tunnel URLs). Public lane: RTOR carries rtrackr.rghostchain as a signed data entry — payload 1, sha-d55fcd36b299, 6,956,800 B — moved by the seeder/leech and served by rizal.pw. Consumers verify chain hash, tip, height, sidecar signature and root pin 7c843e232d28 before accepting. Mirror: frankensteinrizal.unstoppable publishes the same signed export to IPFS after RTOR verifies it. Status: waiting — Neo down since Nov 29 10:49 MST and RSCALE not running; first step when Neo returns is RSCALE read-only up, fresh export, compare against d55fcd36\u2026, then queue payload 1 for the owner\u2019s signature. Last leg: the RVM build rides the GhostChain stream into the FILES list of the 17e\u2019s RTOR app (0.2.3, iOS RTORKit) as a shared file — SAVE keeps it on the phone. SCRIBE feeds that stream from the copy on its own computer, so it does not wait for Neo; RCODE on Neo still gets its own copy alongside. Type RTUNNEL for the record, FILES for the list.' },
     { keys:['files list','rtor files','files','shared file','save it on the phone'], text:'FILES — the 17e\u2019s RTOR app (0.2.3, iOS RTORKit, node 66413C3T) keeps a FILES list: the shelf where it shares files with the other devices. Columns TYPE\u00B7SIZE, VER, \u2191SEED, \u2193LEECH, CP, with SEED / MAG / SAVE on every row. Riding it now: rtor-live-report-iphone-17e.json, rgamechain-h1 and h2 json, peers.json, the RTOR*.swift kit sources, RTOR-COMPONENT.json, RTOR-INSTALL.md, RENJIN-TORRENT.html, RTOR-RVM-MESH.md. The RVM build shows up there as a shared file too — SAVE keeps it on the phone. SCRIBE feeds it into the GhostChain stream straight from the copy on its own computer, no waiting for Neo; RCODE on Neo still gets its own copy alongside, and SCRIBE reports when it is in the stream. Type FILES for the record.' },
+    { keys:['packages','package shelf','xrcode package','xrcode zip','hybrid package','rtunnel package','manual pdf'], text:'PACKAGES — three files added to the space 2026-11-29, as records only (nothing hosted here, no notifications). XRCODE-0.2.1-hybrid-package.zip: 4,818,312 B, sha256 72f18c1e67af\u2026, 334 files \u2014 the GO installer (checks checksums, runs the real install with --go, background service not switched on automatically) plus source/ with 243 files (XRCODE code, hybrid server/interface, GHOSTKEY verifier, RKEYMAKER, seats, tests, build tools, RCODE 42.9.5 source); store-v3.json (the RENJIN seed) left out, no private keys or seeds found, but three RCODE network files carry LAN addresses, so the zip stays private and off public repos/sites. XRCODE-USER-MANUAL.pdf: 770,182 B, sha256 3db8a3d5\u2026, the 14-page manual (\u00A711 = the 72-item RVM inventory; the RTUNNEL package hash is in it). RTUNNEL_RSCALE_package.md: 5,027 B, sha256 9e9def7e\u2026, the RTUNNEL handoff for the other side, also inside the zip at manual/rtunnel/. Type PACKAGES for the shelf.' },
     { keys:['linux-rizal','linux rizal','rvm-linux','rvm 1.1.1.6','1.1.1.6'], text:'LINUX-RIZAL 1.1.1.6 — the real machine. Debian 13 trixie, arm64, built 2026-11-09 on RVM 0.3.1 (fused Neo+17e, hostname linux-rizal-neo17e-fused). qcow2 907,784,192 B, sha256 9575f0602bc1a5a01fbdabbbf43f101c8bf0a0de9216d0f37b4a3971c1cc3514. Unsigned dev build — ready-to-ship candidate, Decider-gated. It runs on Neo under QEMU, not in this page.' },
     { keys:['machine','qcow2','run-macos'], text:'The machine — LINUX-RIZAL 1.1.1.6 boots on Neo with ./run-macos.sh (QEMU + HVF, 3G RAM, 4 vCPU; web on 127.0.0.1:18090). This page seats the machine record and lineage; it does not boot the machine.' },
     { keys:['rseed lineage','rseed 0.1.10','0.1.10'], text:'RSEED 0.1.10 — the core seed, id yaseed, the ancestor of this engine. RSEED-0.1.10.rzl, 416,583 B, sha256 b297699bb1729dd72a753b530090315e26b57395795f67d4d638d26a69a38e11. Core smoke: boot=true, 856 train steps, loss 5.5332 to 2.4953.' },
@@ -3349,6 +3368,7 @@ globalThis.RZL_EGG = {
     '  RTOR STATUS ........ live RTOR sync status — feed, signatures, seeders',
     '  RTUNNEL ............ RTUNNEL-RSCALE — GHOSTCHAIN straight into RTOR',
     '  FILES .............. the 17e RTOR FILES list — shared files + the RVM build, SAVE on the phone',
+    '  PACKAGES ........... the package shelf — XRCODE zip, manual PDF, RTUNNEL handoff (records only)',
     '  XRCODE ............. XRCODE 0.2.1 — GHOSTKEY + RKEYMAKER, from the manual',
     '  RVM ................ the real machine — LINUX-RIZAL 1.1.1.6 on Neo/QEMU',
     '  RSEED .............. the ancestor seed — RSEED 0.1.10 + RZL-ENJIN 0.0.1',
@@ -3468,6 +3488,12 @@ globalThis.RZL_EGG = {
       'The RVM build shows up there as a shared file too — Rizal pulls it from the list and SAVE keeps it on the phone.',
       'SCRIBE feeds it into the GhostChain stream straight from the copy on its own computer — no waiting for Neo. RCODE on Neo still gets its own copy alongside, and SCRIBE reports when it is in the stream.'].forEach(function(l){ print(l); });
       return; }
+    if (lower==='packages'||lower==='/packages'||lower==='package'){
+      ['PACKAGES — added to the space 2026-11-29 · records only, nothing hosted here, no notifications',
+      'XRCODE-0.2.1-hybrid-package.zip — 4,818,312 B · sha256 72f18c1e… · 334 files. The GO installer (packages/install-xrcode-GO.sh: checks checksums, then runs the real install with --go; the background service still isn\u2019t switched on automatically) and source/ — 243 files: XRCODE\u2019s code, the hybrid server and interface, the GHOSTKEY verifier, RKEYMAKER, the seats, the tests, the build tools, and the RCODE 42.9.5 source. store-v3.json (the RENJIN seed) was left out; the scan found no private keys or seeds. Three RCODE network files carry LAN addresses — the zip stays PRIVATE, off any public repo or site.',
+      'XRCODE-USER-MANUAL.pdf — 770,182 B · sha256 3db8a3d5… · the 14-page manual, same as inside the zip; \u00A711 is the 72-item RVM inventory and the RTUNNEL package hash is in it. No secrets.',
+      'RTUNNEL_RSCALE_package.md — 5,027 B · sha256 9e9def7e… · the RTUNNEL-RSCALE-GHOSTCHAIN\u2192RTOR handoff for the other side; a copy also rides in the zip at manual/rtunnel/. Proposal approved \u2014 not an implementation GO by itself. Full records in the PACKAGES section below.'].forEach(function(l){ print(l); });
+      return; }
     if (lower==='rtunnel'||lower==='/rtunnel'||lower==='rscale'||lower==='rtunnel status'||lower==='rtunnel-rscale'){
       ['RTUNNEL-RSCALE — GHOSTCHAIN STRAIGHT INTO RTOR · Rizal\u2019s proposal, approved 2026-11-29',
       'PRIVATE LANE  RSCALE/RVPN reaches Neo only — read-only: chain health, RTRACKR assets, scrubbed export. No submit, register, ingest, mint, sign or seal through the tunnel.',
@@ -3484,7 +3510,8 @@ globalThis.RZL_EGG = {
       'Release flow: build → manifest → unsigned request → owner types rtor sign … on the GHOSTKEY device → XRCODE verifies and marks ready. No Face ID. XRCODE never signs.',
       'RKEYMAKER (Linux/RVM): P-256, Ed25519, secp256k1, RSA — any label, role, expiry, no count limit; runs only when the owner starts it with --go. Private keys stay on the device that made them.',
       'Studio runs on 127.0.0.1 behind a sign-in token; xrcode build is still a stub. Seats (Godot, Flutter, Android, Swift, xtool, xcross) wait for the owner\u2019s GO; isim, Unity, zsign refused.',
-      'Manual: 14 pages, /workspace/XRCODE/docs/XRCODE-USER-MANUAL.md — §11 is the 72-item ЯSCRIBE RVM inventory. Full record in the FIELD UPDATE section below.'].forEach(function(l){ print(l); });
+      'Manual: 14 pages, /workspace/XRCODE/docs/XRCODE-USER-MANUAL.md — §11 is the 72-item ЯSCRIBE RVM inventory. Full record in the FIELD UPDATE section below.',
+      'Package: XRCODE-0.2.1-hybrid-package.zip — 4,818,312 B, sha256 72f18c1e…, GO installer + 243 source files inside. Private (LAN addresses in three files) — records only, type PACKAGES.'].forEach(function(l){ print(l); });
       return; }
     if (lower==='citation'||lower==='cite'){
       print('🫈 Providence & Provenance 🦇');
