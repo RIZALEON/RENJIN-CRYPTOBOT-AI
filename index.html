@@ -2176,6 +2176,9 @@ window.THUNDR_INFUSED_DATA = {
     .rm-entry .meta{color:var(--muted); font-size:12.5px; margin-top:3px; overflow-wrap:anywhere}
     .rm-entry .meta b{color:var(--green-bright); font-weight:400}
     .rm-entry .meta .bad{color:#ff8a80}
+    .rm-manifest-group{margin:18px 0 2px}
+    .rm-manifest-group:first-of-type{margin-top:4px}
+    #rmManifest .rm-entry{padding:8px 0}
   </style>
   <section id="rmail" aria-label="RTOR RMail — entry and exit drop and retrieval">
     <h2><span class="tick">▸</span> RTOR RMAIL — ENTRY &amp; EXIT DROP + RETRIEVAL</h2>
@@ -2277,6 +2280,52 @@ window.THUNDR_INFUSED_DATA = {
              GHOSTKEY side — both checks pass, or the drop is refused.</p>
         </div>
       </div>
+    </div>
+
+    <div class="rm-panel" id="rmManifest" aria-label="Today's integrations — manifest only">
+      <span class="badge warn">MANIFEST ONLY · PAYLOADS NOT COPIED</span>
+      <h3>#rmail — today's integrations 2026-12-11 (manifest only)<span class="f">26 files · 4 signed · 22 unsigned-draft · feed v20261211-1 · RENJIN</span></h3>
+      <p class="hint">Manifest only — payloads seat on Neo/Drive/RKLOWD source packages and are not copied yet
+         (feed entries carry no url). Copies will be verified against these feed hashes. Unsigned drafts are not
+         sealed truth. Signing rides Rizal's GHOSTKEY device — Step 8 batch outstanding.</p>
+
+      <div class="rm-manifest-group"><span class="badge ind">TUTBOX · 7</span></div>
+      <div class="rm-entry"><div class="id">tutbox</div><div class="meta">kind password-delivery · 1509 B · sha256 <b>9075130da6f0…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+      <div class="rm-entry"><div class="id">assm-login</div><div class="meta">kind login-seat · — · sha256 — · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+      <div class="rm-entry"><div class="id">assm-login-integration</div><div class="meta">kind package · 1116 B · sha256 <b>49190cba122a…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+      <div class="rm-entry"><div class="id">login-once-session</div><div class="meta">kind login-session · 5474 B · sha256 <b>eda3b3feb730…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+      <div class="rm-entry"><div class="id">password-carry-fix</div><div class="meta">kind correction · 2825 B · sha256 <b>2fd166bf4031…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+      <div class="rm-entry"><div class="id">password-carry-law</div><div class="meta">kind law · 3293 B · sha256 <b>4f3b30dd9721…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-unsigned</div></div>
+      <div class="rm-entry"><div class="id">login-email-registry</div><div class="meta">kind login-email-registry · 1101 B · sha256 <b>7e9a4604fbe9…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+
+      <div class="rm-manifest-group"><span class="badge ind">GHOSTCHAIN · 2</span></div>
+      <div class="rm-entry"><div class="id">ghostchain-backplane</div><div class="meta">kind package · 1195 B · sha256 <b>4cd6aeab91fe…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+      <div class="rm-entry"><div class="id">ghostchain-key-carry-law</div><div class="meta">kind law · 2280 B · sha256 <b>f4eeb673a460…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+
+      <div class="rm-manifest-group"><span class="badge ind">RTOR · 4</span></div>
+      <div class="rm-entry"><div class="id">rtor-pairing-law</div><div class="meta">kind law · 1265 B · sha256 <b>feb746824235…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+      <div class="rm-entry"><div class="id">deliver-all-rtor-pairing</div><div class="meta">kind — · — · sha256 — · <span class="bad">UNSIGNED DRAFT</span> · —</div></div>
+      <div class="rm-entry"><div class="id">rtor-lanlisten-repair</div><div class="meta">kind status · 1120 B · sha256 <b>09a450d86713…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+      <div class="rm-entry"><div class="id">ghost-button-rtor-serve</div><div class="meta">kind package · 620 B · sha256 <b>b90da6e78553…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+
+      <div class="rm-manifest-group"><span class="badge ind">GHOSTKEY · 4</span></div>
+      <div class="rm-entry"><div class="id">all-seats-signing</div><div class="meta">kind law · 3682 B · sha256 <b>98f5fb1364a9…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+      <div class="rm-entry"><div class="id">sign-all-batch</div><div class="meta">kind package · 5454 B · sha256 <b>3a6e56578cc1…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+      <div class="rm-entry"><div class="id">ghostkey-signed-3e48ac3e</div><div class="meta">kind sign-result · — · sha256 — · <b>SIGNED</b> · published:false</div></div>
+      <div class="rm-entry"><div class="id">b4464cb9-signed</div><div class="meta">kind sign-result · — · sha256 — · <b>SIGNED</b> · published:false</div></div>
+
+      <div class="rm-manifest-group"><span class="badge ind">CRYPTOBOT · 7</span></div>
+      <div class="rm-entry"><div class="id">renjin-autobuild</div><div class="meta">kind package · 3752 B · sha256 <b>99a5e510cad4…</b> · <b>SIGNED</b> · signed-by-owner-command</div></div>
+      <div class="rm-entry"><div class="id">unified-botcard</div><div class="meta">kind package · 3088 B · sha256 <b>2fcea54e542e…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+      <div class="rm-entry"><div class="id">rcode-sync</div><div class="meta">kind package · 573 B · sha256 <b>0fba660eab4f…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+      <div class="rm-entry"><div class="id">autoupdate-feed-write</div><div class="meta">kind package · 4208 B · sha256 <b>59b5c68f4d69…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+      <div class="rm-entry"><div class="id">device-service-20261210</div><div class="meta">kind package · 4784 B · sha256 <b>78332957cace…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+      <div class="rm-entry"><div class="id">moto-autosync</div><div class="meta">kind package · 10013 B · sha256 <b>464bfd59d78e…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+      <div class="rm-entry"><div class="id">moto-finish-status</div><div class="meta">kind status · 1278 B · sha256 <b>58fc023c934b…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
+
+      <div class="rm-manifest-group"><span class="badge ind">UD · 2</span></div>
+      <div class="rm-entry"><div class="id">frankensteinrizal-ud-v6</div><div class="meta">kind ud-website · — · sha256 — · <b>SIGNED</b> · signed-by-owner-command · CID QmWJF2iLL7NAtMEEquhqmMUTvVLZqGt89prHNmKhz6iADo</div></div>
+      <div class="rm-entry"><div class="id">rizalpw-ud-ghostchain-rtor-link</div><div class="meta">kind package · 628 B · sha256 <b>73d7dc3c65c0…</b> · <span class="bad">UNSIGNED DRAFT</span> · draft-pending-step8</div></div>
     </div>
 
     <div class="comp" style="margin-top:10px">
