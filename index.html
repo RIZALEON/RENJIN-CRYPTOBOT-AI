@@ -157,6 +157,8 @@
   .badge{display:inline-block; font-size:11px; letter-spacing:.05em; border-radius:999px; padding:3px 9px; margin-bottom:8px; border:1px solid var(--green-dim); color:var(--green-bright)}
   .badge.warn{border-color:#8a6d1f; color:#ffd257}
   .badge.ind{border-color:var(--indigo); color:var(--indigo-soft)}
+  .nb code{color:var(--green-bright); background:rgba(0,0,0,.45); padding:1px 5px; border-radius:4px; font-size:12.5px; overflow-wrap:anywhere}
+  .nb .card h3 .f{overflow-wrap:anywhere}
 
   /* ---------- corpus ---------- */
   .corpus-tools{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px}
@@ -231,6 +233,7 @@
 <div style="border:1px solid #2bff62;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(43,255,98,0.07);font-family:inherit"><span style="color:#39ff6e;font-weight:700">RZL-ENGINE 0.2.3-RSHELL — ADDED TO DRIVE + SHARED SPACES · NOV 30</span> <span style="color:#e8e8e8">· the fused pure-.rzl engine pack (rzl-tx 0.1.0 · 100,288 params · 22 sections · pack sha256 2cd1842a…) + full manual + quickstart, filed to Google Drive and the shared spaces on Rizal's order · pack UNSIGNED — signing stays on Rizal's device · </span><a href="#rzl-engine" style="color:#39ff6e;text-decoration:none;font-weight:700">THE RECORD &gt;</a></div>
 <div style="border:1px solid #7c4dff;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(124,77,255,0.10);font-family:inherit"><span style="color:#a58bff;font-weight:700">THUNDR — CRYPTOBOT-or-KRAWLER · DEC 12</span> <span style="color:#e8e8e8">· added to the others as the worldwideweb &amp; RTOR Torrent crawler Cryptobot AI Machine · crawls the web + RTOR torrent / feed / GHOSTCHAIN surfaces, verifies hashes, signatures and pins, mirrors into the KROG canonical record and autotranscript · relayed is labeled relayed, verified is labeled verified · offline-first · </span><a href="#krawler" style="color:#a58bff;text-decoration:none;font-weight:700">THE KRAWLER &gt;</a></div>
 <div style="border:1px solid #2bff62;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(43,255,98,0.07);font-family:inherit"><span style="color:#39ff6e;font-weight:700">DURABLE LAYER / RSCALE — 60% LIVE ON NEO · DEC 12</span> <span style="color:#e8e8e8">· queues &amp; bridges :8752 / :8753 / :8797 live, spool drained 34/34 · krog-canonical 13, head 08be977f · RTOR/GHOSTCHAIN + ASSM primitives in place · the other ~40% — VM SSH/tmux, /rscale/pair, Steer/context, phone-first daemon — is drafted, tested 5/5, not seated · static/record integration ready now ~90%, live interactive from a page 0% · </span><a href="#durable" style="color:#39ff6e;text-decoration:none;font-weight:700">THE BREAKDOWN &gt;</a></div>
+<div style="border:1px solid #ffd257;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(255,210,87,0.07);font-family:inherit"><span style="color:#ffd257;font-weight:700">NOTEBOOK RECORD — RECONCILED DEC 12, 11:33 MST</span> <span style="color:#e8e8e8">· stale notebook entries superseded by live state: Neo merge executed Dec 11 (canonical 13, head 08be977f) · mailbox 20, tail OPENGATE v3 · OPENGATE v3 live both sites, hash b8182139, Neo RTOR library 2201 · Pixel↔Moto bridge seated, hello landed, tests 8/8 · Qwen landed on Moto · still open: native 17e ack, endpoints 0, dropbox unzip, sign landing feed 41/68, Cloudflare tunnel red (own-build removal pending) · verified / relayed / stale labeled, nothing upgraded by retelling · </span><a href="#notebook" style="color:#ffd257;text-decoration:none;font-weight:700">THE RECONCILIATION &gt;</a></div>
 <div class="scrim">
 <div class="wrap">
 
@@ -249,6 +252,7 @@
       <span class="chip"><span class="ind">OFFLINE-FIRST</span> · NO NETWORK · NO CLOUD</span>
       <span class="chip">THUNDR <span class="ind">CRYPTOBOT-or-KRAWLER</span> · WEB + RTOR CRAWLER</span>
       <span class="chip">DURABLE LAYER <b>60% LIVE</b> · RSCALE SHIM DRAFTED</span>
+      <span class="chip">NOTEBOOK <b>RECONCILED DEC 12 11:33 MST</b> · OPENGATE v3 LIVE</span>
     </div>
   </header>
 
@@ -279,7 +283,7 @@
   <section aria-label="R shell">
     <h2><span class="tick">▸</span> THE R:\&gt; SHELL — LIVE</h2>
     <p class="sub">The real shell, running locally in this page. Type <b>HELP</b>, <b>STATUS</b>, <b>RZL</b>,
-       <b>CHAIN VERIFY</b>, <b>VERSION</b>, <b>KICKSTART</b>, <b>RTUNNEL</b>, <b>FILES</b>, <b>PACKAGES</b>, <b>RZL-ENGINE</b>, <b>RMAIL</b>, <b>THUNDR</b>, <b>KRAWLER</b>, <b>RSCALE</b>, <b>VMREMOTE</b> — or just ask a question, e.g. <i>what is the ghost chain?</i>
+       <b>CHAIN VERIFY</b>, <b>VERSION</b>, <b>KICKSTART</b>, <b>RTUNNEL</b>, <b>FILES</b>, <b>PACKAGES</b>, <b>RZL-ENGINE</b>, <b>RMAIL</b>, <b>THUNDR</b>, <b>KRAWLER</b>, <b>RSCALE</b>, <b>VMREMOTE</b>, <b>NOTEBOOK</b> — or just ask a question, e.g. <i>what is the ghost chain?</i>
        Up / down arrows recall earlier commands. It runs the booted RENJIN engine in this page; it is not paired to a live device ЯENJIN, and STATUS says so.</p>
 
     <div class="shell" id="shell">
@@ -315,6 +319,7 @@
       <button type="button" data-cmd="rmail">RMAIL</button>
       <button type="button" data-cmd="rscale">RSCALE</button>
       <button type="button" data-cmd="vmremote">VMREMOTE</button>
+      <button type="button" data-cmd="notebook">NOTEBOOK</button>
       <button type="button" data-cmd="clear">CLEAR</button>
     </div>
     <p class="shell-note">Everything runs in this page — no server, no network call, no external model. Answers quote the recorded build results from 2026-11-19.</p>
@@ -2547,6 +2552,86 @@ window.THUNDR_INFUSED_DATA = {
        up without Neo. Type <code>RSCALE</code> or <code>VMREMOTE</code> in the shell above.</p>
   </section>
 
+  <!-- ================= NOTEBOOK RECONCILED ================= -->
+  <section id="notebook" class="nb" aria-label="Notebook record reconciled December 12 — verified, relayed and stale labels">
+    <h2><span class="tick">▸</span> NOTEBOOK RECORD — RECONCILED DEC 12, 2026 · 11:33 MST</h2>
+    <p class="sub">The notebook record, checked against live state and seated with honest labels.
+       <b>Verified</b> was checked first-hand. <b>Relayed</b> was carried in from another lane and stays
+       relayed until checked. <b>Stale → superseded</b> is what the notebook said before live state moved
+       past it — kept visible so the correction is auditable, never silently rewritten. Law of the lane:
+       <b>only RTOR · RSCALE · GHOSTCHAIN · RSYNC</b> — no Tailscale, no WireGuard, no Cloudflare.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="n">20</div><div class="l">mailbox drops · tail OPENGATE v3 (not 18)</div></div>
+      <div class="stat"><div class="n">13</div><div class="l">krog-canonical records · head 08be977f</div></div>
+      <div class="stat"><div class="n">2201</div><div class="l">Neo RTOR library items · v3 seeded</div></div>
+      <div class="stat"><div class="n">8/8</div><div class="l">Pixel↔Moto bridge tests · hello landed</div></div>
+      <div class="stat"><div class="n ind">41/68</div><div class="l">sign-landing feed · v3 signature not yet landed</div></div>
+      <div class="stat"><div class="n ind">0</div><div class="l">endpoints · native 17e ack still absent</div></div>
+    </div>
+
+    <h2 style="margin-top:28px"><span class="tick">▸</span> STALE IN THE NOTEBOOK — SUPERSEDED BY VERIFIED LIVE STATE</h2>
+    <div class="comp">
+      <div class="card"><span class="badge warn">STALE → SUPERSEDED</span><span class="badge">VERIFIED</span><h3>Neo merge gate — executed<span class="f">notebook: staged, waiting on quit + GO</span></h3>
+        <p>The gate already fired: merge executed <b>Dec 11, 2 → 11</b>, canonical now <b>13 records,
+           head <code>08be977f</code></b>. “Waiting to merge” is stale; the merged record is the live one.</p></div>
+      <div class="card"><span class="badge warn">STALE → SUPERSEDED</span><span class="badge">VERIFIED</span><h3>Mailbox — 20, not 18<span class="f">notebook: mailbox 18, 0 return acks</span></h3>
+        <p>Mailbox now holds <b>20 drops, tail = OPENGATE v3 landed</b>. The count moved; the
+           0-from-17e return-ack gap did not — that part is still open below.</p></div>
+      <div class="card"><span class="badge warn">STALE → SUPERSEDED</span><span class="badge">VERIFIED</span><h3>OPENGATE v3 — gate removed, live<span class="f">notebook: 403 gate on-device</span></h3>
+        <p>Gate removed: samples <b>3× OK [200] OPENGATE</b>, genuinely forged bytes still
+           <b>BAD_SIGNATURE [401]</b> — real P-256 verification stays on. Live on <b>both sites</b>,
+           hash <code>b8182139</code>, seeded on Neo RTOR, library <b>2201</b>.</p></div>
+      <div class="card"><span class="badge warn">STALE → SUPERSEDED</span><span class="badge">VERIFIED</span><h3>Pixel↔Moto bridge — seated<span class="f">notebook: no direct peer lane</span></h3>
+        <p>Bridge seated on both devices, <b>hello landed with exact readback, tests 8/8</b> —
+           on the own-build lane only: RTOR / RSCALE / GHOSTCHAIN / RSYNC.</p></div>
+      <div class="card"><span class="badge warn">STALE → SUPERSEDED</span><span class="badge">VERIFIED</span><h3>Qwen — landed on Moto<span class="f">notebook: push waiting on adb visibility</span></h3>
+        <p><b>Qwen landed on Moto.</b> The long-standing “waiting for the phone to be visible”
+           entry is closed; it no longer blocks anything.</p></div>
+    </div>
+
+    <h2 style="margin-top:28px"><span class="tick">▸</span> STILL OPEN — NOT CLAIMED DONE</h2>
+    <div class="comp">
+      <div class="card"><span class="badge warn">OPEN · 17e</span><h3>Native ack · endpoints · unzip<span class="f">the last 17e hops</span></h3>
+        <p>Native 17e auto-load <b>ack absent</b> (0 return acks), <b>endpoints 0</b>, and the
+           <b>dropbox unzip unproven</b> on-device. KROG answering offline is not the ack —
+           proof is the ack landing plus <code>rbridge verify</code> 3× OK OPENGATE after unzip.</p></div>
+      <div class="card"><span class="badge warn">OPEN · SIGN</span><h3>Sign landing — feed 41/68<span class="f">stored ≠ signed</span></h3>
+        <p>The v3 sign command is stored, but the landing is not proven: feed still
+           <b>41/68</b>, no sidecar ack. Proof = ghostkey ack + count past 41. Until then the
+           entry keeps its honest unsigned label.</p></div>
+      <div class="card"><span class="badge warn">OPEN · OWN-BUILD</span><h3>Cloudflare tunnel — red, removal pending<span class="f">only RTOR · RSCALE · GHOSTCHAIN · RSYNC</span></h3>
+        <p>The Cloudflare tunnel is <b>red</b> and, under the own-build law, slated for removal —
+           not repair. Nothing that is not our own build carries the lane.</p></div>
+      <div class="card"><span class="badge warn">OPEN · NEO SERVICES</span><h3>rcode-remote · thundr-core-sync · rwallet<span class="f">exit 1 · exit 1 · exit 78</span></h3>
+        <p><code>rcode-remote</code> and <code>thundr-core-sync</code> exit <b>1</b>;
+           <code>rwallet</code> on <b>8760 / 8761</b> exits <b>78</b>. Recorded red, not dressed
+           up green — each needs its own fix pass on Neo.</p></div>
+      <div class="card"><span class="badge warn">OPEN · GCP</span><h3>GCP thundr-515219 — billing gated<span class="f">Compute Engine gated</span></h3>
+        <p>Project <code>thundr-515219</code> stays <b>billing gated</b>. Recorded as gated,
+           not as capacity — nothing is planned on top of it until the gate clears.</p></div>
+    </div>
+
+    <h2 style="margin-top:28px"><span class="tick">▸</span> RELAYED IDS — CARRIED IN, NOT YET CHECKED FIRST-HAND</h2>
+    <div class="comp">
+      <div class="card"><span class="badge ind">RELAYED</span><h3>Google Drive — RKLOWD anchor<span class="f">folder id</span></h3>
+        <p><code>1hjTyS61XZp84pjQtFA6j4XIjNn21hvnw</code> — the RKLOWD Drive folder holding the
+           RENJIN log, manifest and state files, per the notebook record.</p></div>
+      <div class="card"><span class="badge ind">RELAYED</span><h3>Apps Script — RKLOWD project<span class="f">script.google.com project id</span></h3>
+        <p><code>1dKTKWrqX691kGPeuNaXU6PicX3deOsYfOOJZGHSUSfxURaeRNewIGRTf</code> — hosts the
+           evolve cycle and doGet/doPost endpoints, per the notebook record.</p></div>
+      <div class="card"><span class="badge ind">RELAYED</span><h3>Bridge MCP hookup — Neo<span class="f">on-disk seat</span></h3>
+        <p><code>~/Desktop/RKLOWD/bridge-mcp-hookup/</code> — bridge adapter, conversation logs
+           and <code>mcp-servers.json</code>, per the notebook record.</p></div>
+      <div class="card"><span class="badge ind">RELAYED</span><h3>RTOR / ASSM sync — 2a<span class="f">info.rizal.rtor-assm-sync</span></h3>
+        <p>Repointed to <b>RLAB-RUNTIME</b> (2a), per the notebook record. Relayed until the
+           seat is re-read on Neo and the label can honestly change.</p></div>
+    </div>
+    <p class="krawl-note">Reconciled Dec 12, 11:33 MST against live state. Every superseded entry above
+       names what the notebook said and what replaced it; every open item names its proof. Type
+       <code>NOTEBOOK</code> in the shell above for this record.</p>
+  </section>
+
   <!-- ================= GAMEPLAN ================= -->
   <section aria-label="Gameplan">
     <h2><span class="tick">▸</span> GAMEPLAN — PHASES 0–5</h2>
@@ -2571,6 +2656,7 @@ window.THUNDR_INFUSED_DATA = {
     RTOR RMAIL section (entry drop envelope prepared and sha256-hashed in the page; exit retrieval scans the live feed and checks sha256 + signature against GHOSTKEY root 7c843e232d28; private lane stays on the private GhostChain behind ASSM) added 2026-11-29.
     RZL-ENGINE 0.2.3-RSHELL set (engine zip 1,761,295 B, full manual, quickstart — records and hashes; the pack is unsigned and signing stays on Rizal's device) filed to Google Drive and the shared spaces, recorded 2026-11-30.
     THUNDR Cryptobot-or-Krawler panel + DURABLE LAYER / RSCALE section (60% live on Neo — :8752/:8753/:8797 spool 34/34, krog-canonical 13 head 08be977f; 40% not wired — VM SSH/tmux, /rscale/pair, Steer/context, phone-first daemon; draft vm-remote shim tests 5/5 not seated; static/record ready ~90%, live interactive 0%) added 2026-12-12.
+    NOTEBOOK RECORD reconciled 2026-12-12 11:33 MST (superseded: merge executed Dec 11 canonical 13/head 08be977f, mailbox 20 tail OPENGATE v3, OPENGATE v3 live both sites b8182139 RTOR library 2201, Pixel↔Moto bridge 8/8, Qwen on Moto; open: 17e ack/endpoints 0/unzip, sign feed 41/68, Cloudflare red own-build removal, exit-1/exit-78 services, GCP thundr-515219 billing gated; relayed IDs seated as relayed) added 2026-12-12.
   </footer>
 
 </div>
@@ -3783,6 +3869,7 @@ globalThis.RZL_EGG = {
     { keys:['xrcode','ghostkey','rkeymaker'], text:'XRCODE 0.2.1-hybrid has GHOSTKEY and RKEYMAKER built in (Linux/RVM), pinned to root 7c843e232d28; tests pass 27/27 and 9/9. GHOSTKEY is check-only — status, verify, manifest, request, attach, releases, convo, postbuild — and XRCODE never signs: releases go build → manifest → unsigned request → the owner signs on the GHOSTKEY device with one typed command, no Face ID. RKEYMAKER runs only with the owner\u2019s --go; private keys stay on the device that made them. Type XRCODE in the shell for the record.' },
     { keys:['krawler','cryptobot-or-krawler','cryptobotor','crawler','torrent crawler','web crawler'], text:'KRAWLER — ThundR as Cryptobot-or-Krawler (Dec 12, 2026): CRAWL the worldwide web + RTOR torrent/feed/GHOSTCHAIN surfaces, pin by pin (UD pin 0, then rizal.pw, then rizal.info, automatic next pin) → VERIFY hashes, signatures and roots before accepting → LABEL relayed vs verified honestly → MIRROR into KROG canonical (13 records, head 08be977f, chain verified) + autotranscript (956 rows) → CARRY back to the RVM machine, offline-first. This page seats the role; it does not crawl from your browser.' },
     { keys:['rscale','durable layer','durable','vmremote','vm-remote','steer','pairing','phone-first'], text:'RSCALE / durable layer (Dec 12, 2026): ~60% live on Neo — bridges :8752 (assm-rsync), :8753 (rmail-lan-door), :8797 (durable spool.jsonl at 8/min, drained 34/34), krog-canonical 13 records head 08be977f, RTOR/GHOSTCHAIN, ASSM primitives (p256.py, sessions.py, trusted-devices.json), RSCALE-RTOR spec validator 33/33. ~40% not wired: VM SSH/tmux, one-tap /rscale/pair, Steer/context session meta, Queue/Steer runner, phone-first Moto/Pixel daemon + live CryptobotorKrawler. Draft vm-remote shim tests 5/5, not seated. Static/record integration ready now ~90%; live interactive from a page 0%. Type RSCALE or VMREMOTE.' },
+    { keys:['notebook','opengate','reconciled','mailbox 20','b8182139'], text:'NOTEBOOK RECORD — reconciled Dec 12, 2026, 11:33 MST. Superseded (stale in notebook, verified live): Neo merge executed Dec 11, 2 to 11, canonical 13 head 08be977f; mailbox 20 not 18, tail OPENGATE v3; OPENGATE v3 gate removed, samples 3x OK 200, forged 401, live both sites hash b8182139, Neo RTOR library 2201; Pixel/Moto bridge seated, hello landed, tests 8/8; Qwen landed on Moto. Still open: native 17e ack absent, endpoints 0, dropbox unzip unproven, sign landing feed 41/68 (stored is not signed), Cloudflare tunnel red with own-build removal pending (only RTOR/RSCALE/GHOSTCHAIN/RSYNC), rcode-remote and thundr-core-sync exit 1, rwallet 8760/8761 exit 78, GCP thundr-515219 billing gated. Relayed IDs: Drive RKLOWD 1hjTyS61XZp84pjQtFA6j4XIjNn21hvnw, Apps Script 1dKTKWrqX691kGPeuNaXU6PicX3deOsYfOOJZGHSUSfxURaeRNewIGRTf, bridge MCP ~/Desktop/RKLOWD/bridge-mcp-hookup/, RTOR/ASSM 2a on RLAB-RUNTIME. Type NOTEBOOK for the full record.' },
     { keys:['cryptobot','trading','trade','bitcoin','crypto'], text:'Cryptobot rules, from the corpus: the bot is a cryptobot and its identity is bound to a ЯID. A cryptobot never signs and never approves on its own. Paper trading comes before live trading and backtesting first. A kill switch stops trading and the stop is recorded. No public blockchain, no real money, no exchange in this build.' }
   ];
   function kbLookup(q){
@@ -3812,6 +3899,7 @@ globalThis.RZL_EGG = {
     '  RMAIL .............. RTOR RMail — entry drop + exit retrieval, verified against root 7c843e232d28',
     '  RSCALE ............. durable layer — 60% live on Neo, 40% to wire (pair · Steer · phone-first)',
     '  VMREMOTE ........... draft vm-remote shim — tests 5/5, not seated, live interactive 0%',
+    '  NOTEBOOK ........... notebook record reconciled Dec 12 11:33 MST — verified / relayed / stale',
     '  PACKAGES ........... the package shelf — XRCODE zip, manual PDF, RTUNNEL handoff + RZL-ENGINE 0.2.3 (records only)',
     '  RZL-ENGINE ......... RZL-ENGINE 0.2.3-RSHELL — the fused engine pack, in Drive + the shared spaces',
     '  XRCODE ............. XRCODE 0.2.1 — GHOSTKEY + RKEYMAKER, from the manual',
@@ -3846,6 +3934,7 @@ globalThis.RZL_EGG = {
       'FILES  17e RTOR 0.2.3 FILES list — the RVM build rides the GhostChain stream in as a shared file · SAVE keeps it on the phone · SCRIBE feeds the stream, no waiting for Neo',
       'RMAIL  RTOR RMail drop is built into this page — entry drop prepares a sha256-hashed envelope for the stream; exit retrieval reads rizal.pw/rtor/feed.json and checks sha256 + signature against root 7c843e232d28 · private mail stays on the private GhostChain behind ASSM, never in the public feed',
       'RSCALE  durable layer 60% live on Neo (:8752/:8753/:8797, spool drained 34/34, krog-canonical 13 head 08be977f) · 40% not wired (VM SSH/tmux, /rscale/pair, Steer/context, phone-first daemon) · vm-remote shim drafted, tests 5/5, not seated · type RSCALE',
+      'NOTEBOOK  reconciled Dec 12 11:33 MST — merge executed (canonical 13, head 08be977f) · mailbox 20 tail OPENGATE v3 · v3 live both sites b8182139, RTOR library 2201 · Pixel/Moto bridge 8/8 · Qwen on Moto · open: 17e ack, endpoints 0, unzip, sign feed 41/68 · type NOTEBOOK',
       'BACKGROUND  the RZL starfield — hard rule for every shell and terminal'
     );
     return lines;
@@ -3988,6 +4077,13 @@ globalThis.RZL_EGG = {
       'PIECES  /rscale/pair one-tap pairing + SSH keys over RTOR assm-sync · /rscale/session/meta context meter + Steer · Queue \u21c4 Steer unified runner · VM SSH/tmux scripts (key-only sshd, QEMU :22, auto-attach tmux rklowd)',
       'TESTS  5/5 passing on the draft. NOT SEATED — no service started, VM SSH config unverified while Neo is offline, seating waits for Rizal\u2019s GO.',
       'HONEST SPLIT  static/record integration ready now ~90% (spaces, sites/Pages, Drive, RTOR manifest GO-gated, RMAIL 8/min) · live interactive 0% — this page cannot SSH, pair or Steer.'].forEach(function(l){ print(l); });
+      return; }
+    if (lower==='notebook'||lower==='/notebook'||lower==='notebook record'||lower==='opengate'||lower==='reconciled'){
+      ['NOTEBOOK RECORD — RECONCILED Dec 12, 2026 · 11:33 MST · full record in the NOTEBOOK section below',
+      'SUPERSEDED (stale in notebook → verified live)  Neo merge gate executed Dec 11, merge 2\u219211, canonical 13, head 08be977f · mailbox 20 not 18, tail OPENGATE v3 · OPENGATE v3 gate removed, samples 3\u00D7 OK [200], forged BAD_SIGNATURE [401], live both sites, hash b8182139, Neo RTOR library 2201 · Pixel\u2194Moto bridge seated, hello landed, tests 8/8 · Qwen landed on Moto',
+      'STILL OPEN  native 17e ack absent (0 return acks) · endpoints 0 · dropbox unzip unproven · sign landing feed 41/68, stored \u2260 signed · Cloudflare tunnel red, own-build removal pending — only RTOR/RSCALE/GHOSTCHAIN/RSYNC · rcode-remote + thundr-core-sync exit 1 · rwallet 8760/8761 exit 78 · GCP thundr-515219 billing gated',
+      'RELAYED IDS  Drive RKLOWD 1hjTyS61XZp84pjQtFA6j4XIjNn21hvnw · Apps Script 1dKTKWrqX691kGPeuNaXU6PicX3deOsYfOOJZGHSUSfxURaeRNewIGRTf · bridge MCP ~/Desktop/RKLOWD/bridge-mcp-hookup/ · RTOR/ASSM 2a repointed to RLAB-RUNTIME',
+      'LABELS  verified was checked first-hand · relayed stays relayed until checked · stale stays visible with its correction. Nothing upgraded by retelling.'].forEach(function(l){ print(l); });
       return; }
     if (lower==='rtunnel'||lower==='/rtunnel'||lower==='rtunnel status'||lower==='rtunnel-rscale'){
       ['RTUNNEL-RSCALE — GHOSTCHAIN STRAIGHT INTO RTOR · Rizal\u2019s proposal, approved 2026-11-29',
