@@ -202,9 +202,9 @@
 <body>
 <!-- PART A — TRANSPONDER BANNER (place after <body>) -->
 <div style="border:1px solid #00c853;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(0,200,83,0.08);font-family:inherit"><a href="https://rizaleon.github.io/RENJIN-CRYPTOBOT-AI/rklowd-iii/RKLOWD3-TRANSPONDER.html" style="color:#00e676;text-decoration:none;font-weight:700">RKLOWD III TRANSPONDER — 17e RTOR SIGNAL SEAT · OPEN &gt;</a></div>
-<div id="rtor-sync" style="border:1px solid #ffb300;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(255,179,0,0.08);font-family:inherit"><span style="color:#ffca28;font-weight:700">RTOR SYNC — PENDING</span> <span style="color:#e8e8e8">· feed rtor-feed-v1 v20261126-1 · signed: false (pending owner's signing pass) · 35 entries, 25 signed · seeders: website webseed up · Neo seeder running since Nov 28 13:21 MST (207 files, 14.28 MB) · leech recovered to running Nov 29 03:26 MST · LAN listener live · deliver side verified live 2026-11-28 16:36 MST · </span><a href="https://rizal.pw/rtor" style="color:#ffca28;text-decoration:none;font-weight:700">LIVE STATUS &gt;</a><br><span style="color:#b0b0b0">25 of 35 entries signed; the top-level flag stays false until the owner's signing pass. Three entries changed since v20261122-1 (rizal.pw-version, appcast.dragon-skull.ios, and new appcast.rthundr.macos) claim owner commands that are still awaiting Rizal's confirmation — not treated as authorized until he confirms. Live: checking the feed and tracker…</span></div>
 <div style="border:1px solid #7c4dff;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(124,77,255,0.08);font-family:inherit"><span style="color:#a58bff;font-weight:700">RTUNNEL-RSCALE — PROPOSAL APPROVED · NOV 29</span> <span style="color:#e8e8e8">· GHOSTCHAIN straight into RTOR · private lane: RSCALE/RVPN to Neo, read-only · public lane: signed RTOR data entry rtrackr.rghostchain (payload sha-d55fcd36b299) · no tunnel URLs in the feed · mirror: frankensteinrizal.unstoppable → IPFS after RTOR verifies · status: waiting on Neo (down since Nov 29, 10:49 MST) and the RSCALE start · new last leg: the RVM build rides the GhostChain stream into the 17e RTOR FILES list (0.2.3 · iOS RTORKit) as a shared file — SAVE keeps it on the phone · SCRIBE feeds the stream from its own copy, no waiting for Neo · </span><a href="#rtunnel" style="color:#a58bff;text-decoration:none;font-weight:700">THE DESIGN &gt;</a></div>
 <div style="border:1px solid #2bff62;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(43,255,98,0.07);font-family:inherit"><span style="color:#39ff6e;font-weight:700">RTOR RMAIL — ENTRY &amp; EXIT DROP LIVE · NOV 29</span> <span style="color:#e8e8e8">· RMail now rides RTOR both ways · entry drop: compose here, the envelope is hashed (sha256) and handed to the stream through the seeder or the 17e FILES list · exit / retrieval: reads rizal.pw/rtor/feed.json, fetches through the seeder or the FILES list, and checks sha256 + the signature against GHOSTKEY root 7c843e232d28 before anything is accepted · private mail stays on the private GhostChain behind the ASSM sign-in — never in the public feed · </span><a href="#rmail" style="color:#39ff6e;text-decoration:none;font-weight:700">OPEN THE RMAIL DROP &gt;</a></div>
+<div style="border:1px solid #2bff62;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(43,255,98,0.07);font-family:inherit"><span style="color:#39ff6e;font-weight:700">RZL-ENGINE 0.2.3-RSHELL — ADDED TO DRIVE + SHARED SPACES · NOV 30</span> <span style="color:#e8e8e8">· the fused pure-.rzl engine pack (rzl-tx 0.1.0 · 100,288 params · 22 sections · pack sha256 2cd1842a…) + full manual + quickstart, filed to Google Drive and the shared spaces on Rizal's order · pack UNSIGNED — signing stays on Rizal's device · </span><a href="#rzl-engine" style="color:#39ff6e;text-decoration:none;font-weight:700">THE RECORD &gt;</a></div>
 <div class="scrim">
 <div class="wrap">
 
@@ -228,7 +228,7 @@
   <section aria-label="R shell">
     <h2><span class="tick">▸</span> THE R:\&gt; SHELL — LIVE</h2>
     <p class="sub">The real shell, running locally in this page. Type <b>HELP</b>, <b>STATUS</b>, <b>RZL</b>,
-       <b>CHAIN VERIFY</b>, <b>VERSION</b>, <b>KICKSTART</b>, <b>RTUNNEL</b>, <b>FILES</b>, <b>PACKAGES</b>, <b>RMAIL</b> — or just ask a question, e.g. <i>what is the ghost chain?</i>
+       <b>CHAIN VERIFY</b>, <b>VERSION</b>, <b>KICKSTART</b>, <b>RTUNNEL</b>, <b>FILES</b>, <b>PACKAGES</b>, <b>RZL-ENGINE</b>, <b>RMAIL</b> — or just ask a question, e.g. <i>what is the ghost chain?</i>
        Up / down arrows recall earlier commands. It runs the booted RENJIN engine in this page; it is not paired to a live device ЯENJIN, and STATUS says so.</p>
 
     <div class="shell" id="shell">
@@ -258,6 +258,7 @@
       <button type="button" data-cmd="rtunnel">RTUNNEL</button>
       <button type="button" data-cmd="files">FILES</button>
       <button type="button" data-cmd="packages">PACKAGES</button>
+      <button type="button" data-cmd="rzl-engine">RZL-ENGINE</button>
       <button type="button" data-cmd="rmail">RMAIL</button>
       <button type="button" data-cmd="clear">CLEAR</button>
     </div>
@@ -2116,6 +2117,25 @@ window.THUNDR_INFUSED_DATA = {
     </div>
   </section>
 
+  <!-- ================= RZL-ENGINE 0.2.3-RSHELL — DRIVE + SHARED SPACES · NOV 30 ================= -->
+  <section id="rzl-engine" aria-label="RZL-ENGINE 0.2.3-RSHELL — added to Google Drive and the shared spaces">
+    <h2><span class="tick">▸</span> RZL-ENGINE 0.2.3-RSHELL — DRIVE + SHARED SPACES · NOV 30</h2>
+    <p class="sub">The RZL-ENGINE set Rizal handed over on Nov 30, 2026 — the fused engine pack, its full
+       manual and its quickstart — added to <b>Google Drive</b> and the <b>shared spaces</b> on his order,
+       and filed here as a record: names, sizes and hashes, so any copy in Drive or a shared space can be
+       checked against them. The pack is <b>UNSIGNED</b> — signing happens only on Rizal's device, and
+       nothing here signs, mints or holds a private key.</p>
+    <div class="comp">
+      <div class="card"><span class="badge">ENGINE PACK · ZIP</span><h3>RZL-ENGINE-0.2.3-RSHELL.zip<span class="f">1,761,295 B · sha256 e403670a… · 53 files</span></h3>
+        <p>Inside: the fused pack <code>RZL-ENGINE-0.2.3-RSHELL.rzl</code> — 441,034 B, sha256 <code>2cd1842a…</code>, pack root <code>5eaeae02…</code>, RZLPACK1 with 22 sections — plus its loader HTML, <code>README.md</code>, <code>INVENTORY.md</code>, <code>SHA256SUMS</code>, the 22 sections unpacked under <code>sections/</code>, <code>build.py</code>, and the verify scripts with their Chrome / Node results and screenshots. The model is <b>rzl-tx 0.1.0</b>: 100,288 parameters (98,304 ternary + 1,984 float), d64 · L2 · H4 · F128, ctx 64/1024, 165 lessons, 3,217 train steps; recorded held-out 2.5111 nats/byte (ppl 12.32), live eval ≈ 2.5537; grounded QA 7/10 known, 4/4 unknown. Full zip sha256: <code>e403670a3ee333f312b341fe712c3848fba62e802c7fe302aa61a29b93509741</code>. Pack sha256: <code>2cd1842a30b58522657fef2fb7a0bc3aa1dcd85882c755fe9f0851414b745781</code>.</p></div>
+      <div class="card"><span class="badge ind">MANUAL · MARKDOWN</span><h3>RZL-ENGINE-MANUAL-5a25c12e.md<span class="f">30,476 B · sha256 5a25c12e… · 11 sections</span></h3>
+        <p>The full user manual, written from the pack's own code and files — the filename carries its own sha256 prefix. What the engine is; file facts for 0.2.3 and the 0.2.2 pack kept intact beside it; how to open it; the R-SHELL window layout; every R OS command with examples; RTUTBOX and GHOSTKEY verify; measurements and the live strip; training rules (a run is kept only if held-out loss improves, otherwise REVERTED); the RVM note — this pack does not embed one; version history; troubleshooting. Full sha256: <code>5a25c12e8b40b05f4bca1f7e82c08135fdc653dcb1495faae5f7e5214930578d</code>.</p></div>
+      <div class="card"><span class="badge">QUICKSTART · MARKDOWN</span><h3>RZL-ENGINE-QUICKSTART.md<span class="f">4,102 B · sha256 cc055fa7…</span></h3>
+        <p>The short path in. Open on loopback — <code>http://127.0.0.1:47420/renjin/RZL-ENGINE-0.2.3-RSHELL.html</code> (backup <code>:47422</code>); a <code>file:</code> page cannot fetch the pack. First commands: <code>ros help</code>, <code>ros stats</code>, <code>ros train</code>, <code>ros grow</code> (0.2.3 only). <code>ghostkey verify</code> prints the ring TRUE · VERIFIED · version 2026-11-27.1 · signed by root <code>7c843e232d28</code> — public keys only; this window never collects a password and never signs. Full sha256: <code>cc055fa7f0631e6a6b835fbbc69fe3f2e777282d4b5c1ee2e106beac8d07509d</code>.</p></div>
+    </div>
+    <p class="shell-note">Drive home: the NEO DESKTOP folder on Google Drive. In the shell above, type <b>RZL-ENGINE</b> for this record, or <b>PACKAGES</b> for the whole shelf.</p>
+  </section>
+
   <!-- ================= RTOR RMAIL — ENTRY & EXIT DROP ================= -->
   <style>
     .rm-panel{border:1px solid var(--line); border-radius:12px; background:rgba(4,18,11,.78); padding:18px; margin-top:10px}
@@ -2291,6 +2311,7 @@ window.THUNDR_INFUSED_DATA = {
     RTUNNEL-RSCALE section (GHOSTCHAIN straight into RTOR — private RSCALE/RVPN lane, signed RTOR entry, UD/IPFS mirror) added 2026-11-29 on Rizal's approval.
     PACKAGES shelf (XRCODE 0.2.1-hybrid package zip, the manual PDF, and the RTUNNEL handoff package — records and hashes only; the zip itself stays private and unhosted) added 2026-11-29.
     RTOR RMAIL section (entry drop envelope prepared and sha256-hashed in the page; exit retrieval scans the live feed and checks sha256 + signature against GHOSTKEY root 7c843e232d28; private lane stays on the private GhostChain behind ASSM) added 2026-11-29.
+    RZL-ENGINE 0.2.3-RSHELL set (engine zip 1,761,295 B, full manual, quickstart — records and hashes; the pack is unsigned and signing stays on Rizal's device) filed to Google Drive and the shared spaces, recorded 2026-11-30.
   </footer>
 
 </div>
@@ -3467,6 +3488,7 @@ globalThis.RZL_EGG = {
     { keys:['rtunnel','rscale','rvpn'], text:'RTUNNEL-RSCALE — GHOSTCHAIN straight into RTOR, Rizal\u2019s proposal approved 2026-11-29. Private lane: RSCALE/RVPN reaches Neo only, read-only — chain health, RTRACKR assets, scrubbed export; no submit, register, ingest, mint, sign or seal through the tunnel, and no tunnel URL ever enters the RTOR feed (the feed rejects Cloudflare/tunnel URLs). Public lane: RTOR carries rtrackr.rghostchain as a signed data entry — payload 1, sha-d55fcd36b299, 6,956,800 B — moved by the seeder/leech and served by rizal.pw. Consumers verify chain hash, tip, height, sidecar signature and root pin 7c843e232d28 before accepting. Mirror: frankensteinrizal.unstoppable publishes the same signed export to IPFS after RTOR verifies it. Status: waiting — Neo down since Nov 29 10:49 MST and RSCALE not running; first step when Neo returns is RSCALE read-only up, fresh export, compare against d55fcd36\u2026, then queue payload 1 for the owner\u2019s signature. Last leg: the RVM build rides the GhostChain stream into the FILES list of the 17e\u2019s RTOR app (0.2.3, iOS RTORKit) as a shared file — SAVE keeps it on the phone. SCRIBE feeds that stream from the copy on its own computer, so it does not wait for Neo; RCODE on Neo still gets its own copy alongside. Type RTUNNEL for the record, FILES for the list.' },
     { keys:['files list','rtor files','files','shared file','save it on the phone'], text:'FILES — the 17e\u2019s RTOR app (0.2.3, iOS RTORKit, node 66413C3T) keeps a FILES list: the shelf where it shares files with the other devices. Columns TYPE\u00B7SIZE, VER, \u2191SEED, \u2193LEECH, CP, with SEED / MAG / SAVE on every row. Riding it now: rtor-live-report-iphone-17e.json, rgamechain-h1 and h2 json, peers.json, the RTOR*.swift kit sources, RTOR-COMPONENT.json, RTOR-INSTALL.md, RENJIN-TORRENT.html, RTOR-RVM-MESH.md. The RVM build shows up there as a shared file too — SAVE keeps it on the phone. SCRIBE feeds it into the GhostChain stream straight from the copy on its own computer, no waiting for Neo; RCODE on Neo still gets its own copy alongside, and SCRIBE reports when it is in the stream. Type FILES for the record.' },
     { keys:['packages','package shelf','xrcode package','xrcode zip','hybrid package','rtunnel package','manual pdf'], text:'PACKAGES — three files added to the space 2026-11-29, as records only (nothing hosted here, no notifications). XRCODE-0.2.1-hybrid-package.zip: 4,818,312 B, sha256 72f18c1e67af\u2026, 334 files \u2014 the GO installer (checks checksums, runs the real install with --go, background service not switched on automatically) plus source/ with 243 files (XRCODE code, hybrid server/interface, GHOSTKEY verifier, RKEYMAKER, seats, tests, build tools, RCODE 42.9.5 source); store-v3.json (the RENJIN seed) left out, no private keys or seeds found, but three RCODE network files carry LAN addresses, so the zip stays private and off public repos/sites. XRCODE-USER-MANUAL.pdf: 770,182 B, sha256 3db8a3d5\u2026, the 14-page manual (\u00A711 = the 72-item RVM inventory; the RTUNNEL package hash is in it). RTUNNEL_RSCALE_package.md: 5,027 B, sha256 9e9def7e\u2026, the RTUNNEL handoff for the other side, also inside the zip at manual/rtunnel/. Type PACKAGES for the shelf.' },
+    { keys:['rzl-engine','rzl engine','rzl-engine 0.2.3','0.2.3-rshell','rshell pack','engine pack'], text:'RZL-ENGINE 0.2.3-RSHELL — the fused pure-.rzl engine pack, added to Google Drive and the shared spaces 2026-11-30 (record in the RZL-ENGINE section below). Zip 1,761,295 B, sha256 e403670a3ee333f312b341fe712c3848fba62e802c7fe302aa61a29b93509741; inside, RZL-ENGINE-0.2.3-RSHELL.rzl 441,034 B, sha256 2cd1842a30b58522657fef2fb7a0bc3aa1dcd85882c755fe9f0851414b745781, pack root 5eaeae02c7a7741aada65d2c4d70f8b3083c1359d14347ff40455cfb01f5ae7e, 22 sections, UNSIGNED. Model rzl-tx 0.1.0: 100,288 params (98,304 ternary + 1,984 float), d64 L2 H4 F128, ctx 64/1024, 165 lessons, 3,217 steps; recorded held-out 2.5111 (ppl 12.32), live eval about 2.5537; grounded QA 7/10 known + 4/4 unknown. Manual RZL-ENGINE-MANUAL-5a25c12e.md (30,476 B, sha256 5a25c12e…) + RZL-ENGINE-QUICKSTART.md (4,102 B, sha256 cc055fa7…). Open on loopback http://127.0.0.1:47420/renjin/RZL-ENGINE-0.2.3-RSHELL.html (backup :47422); ghostkey verify prints ring TRUE · VERIFIED · version 2026-11-27.1 · root 7c843e232d28. Type RZL-ENGINE for the record.' },
     { keys:['linux-rizal','linux rizal','rvm-linux','rvm 1.1.1.6','1.1.1.6'], text:'LINUX-RIZAL 1.1.1.6 — the real machine. Debian 13 trixie, arm64, built 2026-11-09 on RVM 0.3.1 (fused Neo+17e, hostname linux-rizal-neo17e-fused). qcow2 907,784,192 B, sha256 9575f0602bc1a5a01fbdabbbf43f101c8bf0a0de9216d0f37b4a3971c1cc3514. Unsigned dev build — ready-to-ship candidate, Decider-gated. It runs on Neo under QEMU, not in this page.' },
     { keys:['machine','qcow2','run-macos'], text:'The machine — LINUX-RIZAL 1.1.1.6 boots on Neo with ./run-macos.sh (QEMU + HVF, 3G RAM, 4 vCPU; web on 127.0.0.1:18090). This page seats the machine record and lineage; it does not boot the machine.' },
     { keys:['rseed lineage','rseed 0.1.10','0.1.10'], text:'RSEED 0.1.10 — the core seed, id yaseed, the ancestor of this engine. RSEED-0.1.10.rzl, 416,583 B, sha256 b297699bb1729dd72a753b530090315e26b57395795f67d4d638d26a69a38e11. Core smoke: boot=true, 856 train steps, loss 5.5332 to 2.4953.' },
@@ -3525,7 +3547,8 @@ globalThis.RZL_EGG = {
     '  RTUNNEL ............ RTUNNEL-RSCALE — GHOSTCHAIN straight into RTOR',
     '  FILES .............. the 17e RTOR FILES list — shared files + the RVM build, SAVE on the phone',
     '  RMAIL .............. RTOR RMail — entry drop + exit retrieval, verified against root 7c843e232d28',
-    '  PACKAGES ........... the package shelf — XRCODE zip, manual PDF, RTUNNEL handoff (records only)',
+    '  PACKAGES ........... the package shelf — XRCODE zip, manual PDF, RTUNNEL handoff + RZL-ENGINE 0.2.3 (records only)',
+    '  RZL-ENGINE ......... RZL-ENGINE 0.2.3-RSHELL — the fused engine pack, in Drive + the shared spaces',
     '  XRCODE ............. XRCODE 0.2.1 — GHOSTKEY + RKEYMAKER, from the manual',
     '  RVM ................ the real machine — LINUX-RIZAL 1.1.1.6 on Neo/QEMU',
     '  RSEED .............. the ancestor seed — RSEED 0.1.10 + RZL-ENJIN 0.0.1',
@@ -3637,7 +3660,6 @@ globalThis.RZL_EGG = {
       'The height-5 chain entry awaits its sidecar in the owner\u2019s signing pass and is REFUSED until it verifies; the signing pass also flips the top-level flag to true',
       'Seeders: website permanent HTTPS webseed · Neo seeder seeding since Nov 18 23:31 MST (199 files, 14.25 MB, webseed :8977 + WebTorrent :8978) · leech every 15 min · LAN listener live',
       'Feed v20261126-1 · deliver side verified live 2026-11-28 16:36 MST · live: https://rizal.pw/rtor'].forEach(function(l){ print(l); });
-      if (typeof rtorRefresh==='function'){ rtorRefresh(); print('Live check: refreshing the banner above — if this viewer blocks the fetch, the snapshot stands.'); }
       return; }
     if (lower==='files'||lower==='/files'||lower==='files list'||lower==='rtor files'){
       ['FILES — 17e RTOR 0.2.3 · iOS RTORKit · node 66413C3T',
@@ -3646,11 +3668,19 @@ globalThis.RZL_EGG = {
       'The RVM build shows up there as a shared file too — Rizal pulls it from the list and SAVE keeps it on the phone.',
       'SCRIBE feeds it into the GhostChain stream straight from the copy on its own computer — no waiting for Neo. RCODE on Neo still gets its own copy alongside, and SCRIBE reports when it is in the stream.'].forEach(function(l){ print(l); });
       return; }
+    if (lower==='rzl-engine'||lower==='rzl engine'||lower==='rzl-engine 0.2.3'||lower==='engine pack'){
+      ['RZL-ENGINE 0.2.3-RSHELL — added to Google Drive + the shared spaces 2026-11-30 · record in the RZL-ENGINE section below',
+      'RZL-ENGINE-0.2.3-RSHELL.zip — 1,761,295 B · sha256 e403670a… · 53 files: the fused pack RZL-ENGINE-0.2.3-RSHELL.rzl (441,034 B · sha256 2cd1842a… · pack root 5eaeae02… · RZLPACK1 · 22 sections · UNSIGNED) + loader HTML, README, INVENTORY, SHA256SUMS, sections/ unpacked, build.py + verify scripts and results.',
+      'MODEL rzl-tx 0.1.0 — 100,288 params (98,304 ternary + 1,984 float) · d64 L2 H4 F128 · ctx 64/1024 · 165 lessons · 3,217 steps · recorded held-out 2.5111 (ppl 12.32), live eval about 2.5537 · grounded QA 7/10 known, 4/4 unknown.',
+      'DOCS RZL-ENGINE-MANUAL-5a25c12e.md — 30,476 B · sha256 5a25c12e… · the full manual. RZL-ENGINE-QUICKSTART.md — 4,102 B · sha256 cc055fa7… · the short path in.',
+      'OPEN http://127.0.0.1:47420/renjin/RZL-ENGINE-0.2.3-RSHELL.html (backup :47422) — a file: page cannot fetch the pack. ghostkey verify → ring TRUE · VERIFIED · version 2026-11-27.1 · root 7c843e232d28.'].forEach(function(l){ print(l); });
+      return; }
     if (lower==='packages'||lower==='/packages'||lower==='package'){
       ['PACKAGES — added to the space 2026-11-29 · records only, nothing hosted here, no notifications',
       'XRCODE-0.2.1-hybrid-package.zip — 4,818,312 B · sha256 72f18c1e… · 334 files. The GO installer (packages/install-xrcode-GO.sh: checks checksums, then runs the real install with --go; the background service still isn\u2019t switched on automatically) and source/ — 243 files: XRCODE\u2019s code, the hybrid server and interface, the GHOSTKEY verifier, RKEYMAKER, the seats, the tests, the build tools, and the RCODE 42.9.5 source. store-v3.json (the RENJIN seed) was left out; the scan found no private keys or seeds. Three RCODE network files carry LAN addresses — the zip stays PRIVATE, off any public repo or site.',
       'XRCODE-USER-MANUAL.pdf — 770,182 B · sha256 3db8a3d5… · the 14-page manual, same as inside the zip; \u00A711 is the 72-item RVM inventory and the RTUNNEL package hash is in it. No secrets.',
-      'RTUNNEL_RSCALE_package.md — 5,027 B · sha256 9e9def7e… · the RTUNNEL-RSCALE-GHOSTCHAIN\u2192RTOR handoff for the other side; a copy also rides in the zip at manual/rtunnel/. Proposal approved \u2014 not an implementation GO by itself. Full records in the PACKAGES section below.'].forEach(function(l){ print(l); });
+      'RTUNNEL_RSCALE_package.md — 5,027 B · sha256 9e9def7e… · the RTUNNEL-RSCALE-GHOSTCHAIN\u2192RTOR handoff for the other side; a copy also rides in the zip at manual/rtunnel/. Proposal approved \u2014 not an implementation GO by itself. Full records in the PACKAGES section below.',
+      'RZL-ENGINE 0.2.3-RSHELL — added to Google Drive + the shared spaces 2026-11-30: zip 1,761,295 B · sha256 e403670a… · 53 files; the fused pack inside is 441,034 B · sha256 2cd1842a… · pack root 5eaeae02… · 22 sections · UNSIGNED. Manual 30,476 B · sha256 5a25c12e… · quickstart 4,102 B · sha256 cc055fa7… Type RZL-ENGINE for the record.'].forEach(function(l){ print(l); });
       return; }
     if (lower==='rmail'||lower==='/rmail'||lower==='rmail drop'||lower==='rmail retrieve'||lower==='rmail retrieval'||lower==='rtor rmail'){
       ['RMAIL — RTOR RMAIL · ENTRY DROP + EXIT RETRIEVAL · built into this page (section below)',
@@ -3729,93 +3759,6 @@ globalThis.RZL_EGG = {
   print('Background: the RZL starfield — hard rule for every RZL SYSTEMS shell and terminal.', 'dim');
   print('Type HELP, or ask: what is the ghost chain?', 'good');
   engineBoot();
-
-  /* ================= RTOR SYNC — live status =================
-   * Reads the live RTOR feed (rizal.pw/rtor/feed.json) and the live
-   * tracker telemetry (rizal.pw/rtor/tracker-status.json), and refreshes
-   * the #rtor-sync element with the live feed state plus the live
-   * seeder / leech / LAN numbers. The tracker file is UNSIGNED telemetry
-   * — informational only; it is never presented as verified trust data
-   * (trust comes only from the feed's owner-key sidecars). If a fetch
-   * fails (CORS/network — e.g. this viewer blocks it), the embedded
-   * snapshot stays and the note says so — never a faked live reading. */
-  var RTOR_EL = document.getElementById('rtor-sync');
-  var RTOR_URL = 'https://rizal.pw/rtor/feed.json';
-  var RTOR_TRACKER_URL = 'https://rizal.pw/rtor/tracker-status.json';
-  function rtorStamp(iso){
-    if (!iso) return '';
-    var s = String(iso);
-    return s.length >= 16 ? s.slice(0, 10) + ' ' + s.slice(11, 16) : s;
-  }
-  function rtorLiveHtml(f, tr){
-    var version = '?', signed = false, total = 0, signedCount = 0;
-    if (f){
-      version = f.version || '?';
-      signed = !!f.signed;
-      var entries = f.entries || [];
-      total = entries.length;
-      for (var i = 0; i < entries.length; i++) if (entries[i].signed) signedCount++;
-    } else if (tr && tr.feed){
-      version = tr.feed.version || '?';
-      signed = !!tr.feed.signed;
-      total = tr.feed.entries || 0;
-      signedCount = tr.feed.signed_entries || 0;
-    }
-    var seedTxt;
-    if (tr && tr.seeder){
-      var sd = tr.seeder;
-      seedTxt = 'seeders: website webseed up · Neo seeder ' + (sd.status || 'seeding') +
-        (sd.since ? ' since ' + rtorStamp(sd.since) : '') +
-        ' (' + (sd.files || 0) + ' files, ' + ((sd.bytes || 0) / 1000000).toFixed(2) + ' MB' +
-        (sd.http_port ? ', webseed :' + sd.http_port : '') +
-        (sd.torrent_port ? ' + WebTorrent :' + sd.torrent_port : '') + ')' +
-        (tr.leech ? ' · leech every ' + Math.round((tr.leech.interval_seconds || 900) / 60) + ' min' +
-          (tr.leech.last_run ? ' (last run ' + rtorStamp(tr.leech.last_run) + ')' : '') : '') +
-        (tr.lan_listener ? ' · LAN listener ' + (tr.lan_listener.status || 'live') : '');
-    } else {
-      seedTxt = 'seeders: website webseed up · Neo seeder seeding since Nov 18 (199 files, 14.25 MB) · leech every 15 min · LAN listener live (snapshot figures — tracker not reachable from this viewer)';
-    }
-    var state = signed ? 'SIGNED' : 'PENDING';
-    var signedTxt = signed ? 'true' : 'false (pending owner\u2019s signing pass)';
-    var main = '· feed rtor-feed-v1 v' + version + ' · signed: ' + signedTxt +
-      ' · ' + total + ' entries, ' + signedCount + ' signed · ' + seedTxt + ' · ';
-    var sub = '';
-    if (f) sub += 'Live feed fetched just now from rizal.pw/rtor/feed.json. ' +
-      signedCount + ' of ' + total + ' entry sidecars verify against owner key e5833fdfbbfe; ' +
-      'the top-level flag stays false until the owner\u2019s signing pass lands. ';
-    if (tr) sub += 'Live seeder/leech numbers fetched just now from rizal.pw/rtor/tracker-status.json' +
-      (tr.generated ? ' (generated ' + tr.generated + ')' : '') +
-      ' — unsigned telemetry, informational only, not verified trust data.';
-    else if (f) sub += 'Tracker telemetry not reachable from this viewer.';
-    return '<span style="color:#ffca28;font-weight:700">RTOR SYNC — ' + state + '</span> <span style="color:#e8e8e8">' + main + '</span><a href="https://rizal.pw/rtor" style="color:#ffca28;text-decoration:none;font-weight:700">LIVE STATUS &gt;</a><br><span style="color:#b0b0b0">' + sub + '</span>';
-  }
-  function rtorShowUnreachable(){
-    if (!RTOR_EL) return;
-    RTOR_EL.innerHTML = RTOR_EL.innerHTML.replace('Live: checking the feed and tracker…', 'Live: not reachable from this viewer — snapshot above, feed v20261126-1, deliver side verified 2026-11-28 16:36 MST.');
-  }
-  function rtorFetchJson(url){
-    return fetch(url, { cache: 'no-store' }).then(function(resp){
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      return resp.json();
-    });
-  }
-  function rtorRefresh(){
-    if (!RTOR_EL) return;
-    if (typeof fetch !== 'function'){ rtorShowUnreachable(); return; }
-    var feedP = rtorFetchJson(RTOR_URL).then(function(f){
-      if (!f || f.schema !== 'rtor-feed-v1') throw new Error('unexpected feed schema');
-      return f;
-    }).catch(function(){ return null; });
-    var trackerP = rtorFetchJson(RTOR_TRACKER_URL).then(function(tr){
-      if (!tr || tr.schema !== 'rtor-tracker-status-v1') throw new Error('unexpected tracker schema');
-      return tr;
-    }).catch(function(){ return null; });
-    Promise.all([feedP, trackerP]).then(function(res){
-      if (!res[0] && !res[1]){ rtorShowUnreachable(); return; }
-      RTOR_EL.innerHTML = rtorLiveHtml(res[0], res[1]);
-    }).catch(function(){ rtorShowUnreachable(); });
-  }
-  rtorRefresh();
 
   /* ================= CORPUS ================= */
   var CORPUS = [
