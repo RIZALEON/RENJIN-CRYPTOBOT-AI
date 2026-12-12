@@ -6,6 +6,12 @@ what's blocked. Read the newest entry before beginning work.
 
 ---
 
+## 2026-12-11 18:25 MST — RENJIN RSHELL sync v25 (ThundR, main chat — Rizal's order "Sync RENJIN now")
+
+- Space live v25 re-shared at the same Muse link; fresh export (1,808,757 B, sha256 `546bb0e6…`) pushed as `index.html` in commit `f480f2b1`. GitHub Pages had been serving the Nov 29 copy (1,807,405 B, ЯBOT `7d98b09b`) since Nov 29.
+- Verified live after rebuild: Pages fetch is byte-identical to the export (sha256 `546bb0e6…`).
+- Backroom local copies were stale (HANDOFFS.md Nov 20, BACKROOM.md Nov 19); refreshed from repo before appending this entry. BOTS.md already matched.
+
 ## 2026-11-21 22:41 MST — MANIFEST.sha256 fixed (ThundR, on Rizal's order "fix that")
 
 - `r-operating-system/MANIFEST.sha256`: the two rshell entries had drifted behind the shell commits — updated `rshell/R-SHELL-MERGED.html` and `rshell/index.html` to the current build's hash `9d6494d5bc2b20fff0ce5355cfcdb0af91895eba0b46815a14b97a1a6cd500ce` (the two files are byte-identical copies of the merged shell, 1,113,024 B).
