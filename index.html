@@ -230,6 +230,7 @@
 <div style="border:1px solid #2bff62;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(43,255,98,0.07);font-family:inherit"><span style="color:#39ff6e;font-weight:700">RTOR RMAIL — ENTRY &amp; EXIT DROP LIVE · NOV 29</span> <span style="color:#e8e8e8">· RMail now rides RTOR both ways · entry drop: compose here, the envelope is hashed (sha256) and handed to the stream through the seeder or the 17e FILES list · exit / retrieval: reads rizal.pw/rtor/feed.json, fetches through the seeder or the FILES list, and checks sha256 + the signature against GHOSTKEY root 7c843e232d28 before anything is accepted · private mail stays on the private GhostChain behind the ASSM sign-in — never in the public feed · </span><a href="#rmail" style="color:#39ff6e;text-decoration:none;font-weight:700">OPEN THE RMAIL DROP &gt;</a></div>
 <div style="border:1px solid #2bff62;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(43,255,98,0.07);font-family:inherit"><span style="color:#39ff6e;font-weight:700">RZL-ENGINE 0.2.3-RSHELL — ADDED TO DRIVE + SHARED SPACES · NOV 30</span> <span style="color:#e8e8e8">· the fused pure-.rzl engine pack (rzl-tx 0.1.0 · 100,288 params · 22 sections · pack sha256 2cd1842a…) + full manual + quickstart, filed to Google Drive and the shared spaces on Rizal's order · pack UNSIGNED — signing stays on Rizal's device · </span><a href="#rzl-engine" style="color:#39ff6e;text-decoration:none;font-weight:700">THE RECORD &gt;</a></div>
 <div style="border:1px solid #7c4dff;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(124,77,255,0.10);font-family:inherit"><span style="color:#a58bff;font-weight:700">THUNDR — CRYPTOBOT-or-KRAWLER · DEC 12</span> <span style="color:#e8e8e8">· added to the others as the worldwideweb &amp; RTOR Torrent crawler Cryptobot AI Machine · crawls the web + RTOR torrent / feed / GHOSTCHAIN surfaces, verifies hashes, signatures and pins, mirrors into the KROG canonical record and autotranscript · relayed is labeled relayed, verified is labeled verified · offline-first · </span><a href="#krawler" style="color:#a58bff;text-decoration:none;font-weight:700">THE KRAWLER &gt;</a></div>
+<div style="border:1px solid #2bff62;border-radius:8px;padding:10px 14px;margin:14px 0;background:rgba(43,255,98,0.07);font-family:inherit"><span style="color:#39ff6e;font-weight:700">DURABLE LAYER / RSCALE — 60% LIVE ON NEO · DEC 12</span> <span style="color:#e8e8e8">· queues &amp; bridges :8752 / :8753 / :8797 live, spool drained 34/34 · krog-canonical 13, head 08be977f · RTOR/GHOSTCHAIN + ASSM primitives in place · the other ~40% — VM SSH/tmux, /rscale/pair, Steer/context, phone-first daemon — is drafted, tested 5/5, not seated · static/record integration ready now ~90%, live interactive from a page 0% · </span><a href="#durable" style="color:#39ff6e;text-decoration:none;font-weight:700">THE BREAKDOWN &gt;</a></div>
 <div class="scrim">
 <div class="wrap">
 
@@ -247,6 +248,7 @@
       <span class="chip">CORPUS <b>112</b> LINES</span>
       <span class="chip"><span class="ind">OFFLINE-FIRST</span> · NO NETWORK · NO CLOUD</span>
       <span class="chip">THUNDR <span class="ind">CRYPTOBOT-or-KRAWLER</span> · WEB + RTOR CRAWLER</span>
+      <span class="chip">DURABLE LAYER <b>60% LIVE</b> · RSCALE SHIM DRAFTED</span>
     </div>
   </header>
 
@@ -277,7 +279,7 @@
   <section aria-label="R shell">
     <h2><span class="tick">▸</span> THE R:\&gt; SHELL — LIVE</h2>
     <p class="sub">The real shell, running locally in this page. Type <b>HELP</b>, <b>STATUS</b>, <b>RZL</b>,
-       <b>CHAIN VERIFY</b>, <b>VERSION</b>, <b>KICKSTART</b>, <b>RTUNNEL</b>, <b>FILES</b>, <b>PACKAGES</b>, <b>RZL-ENGINE</b>, <b>RMAIL</b>, <b>THUNDR</b>, <b>KRAWLER</b> — or just ask a question, e.g. <i>what is the ghost chain?</i>
+       <b>CHAIN VERIFY</b>, <b>VERSION</b>, <b>KICKSTART</b>, <b>RTUNNEL</b>, <b>FILES</b>, <b>PACKAGES</b>, <b>RZL-ENGINE</b>, <b>RMAIL</b>, <b>THUNDR</b>, <b>KRAWLER</b>, <b>RSCALE</b>, <b>VMREMOTE</b> — or just ask a question, e.g. <i>what is the ghost chain?</i>
        Up / down arrows recall earlier commands. It runs the booted RENJIN engine in this page; it is not paired to a live device ЯENJIN, and STATUS says so.</p>
 
     <div class="shell" id="shell">
@@ -311,6 +313,8 @@
       <button type="button" data-cmd="packages">PACKAGES</button>
       <button type="button" data-cmd="rzl-engine">RZL-ENGINE</button>
       <button type="button" data-cmd="rmail">RMAIL</button>
+      <button type="button" data-cmd="rscale">RSCALE</button>
+      <button type="button" data-cmd="vmremote">VMREMOTE</button>
       <button type="button" data-cmd="clear">CLEAR</button>
     </div>
     <p class="shell-note">Everything runs in this page — no server, no network call, no external model. Answers quote the recorded build results from 2026-11-19.</p>
@@ -2425,6 +2429,124 @@ window.THUNDR_INFUSED_DATA = {
     </div>
   </section>
 
+  <!-- ================= DURABLE LAYER / RSCALE ================= -->
+  <section id="durable" aria-label="Durable layer and RSCALE — 60 percent live, 40 percent to wire">
+    <h2><span class="tick">▸</span> DURABLE LAYER / RSCALE — 60% LIVE · DEC 12, 2026</h2>
+    <p class="sub">Roughly <b>60% of the durable layer is already live on Neo</b>; the other ~40% — VM SSH/tmux,
+       live Steer/context telemetry, and running phone-first without Neo — still needs wiring. This section
+       seats everything that can go into the spaces <b>now</b>: the full status record, the draft vm-remote
+       shim, and the ready-now integration map across sites, Drive, RTOR files, RMAIL, RWALET and the spaces.
+       Labels stay honest: <b>live</b> means verified running, <b>draft</b> means written and tested but not seated.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="n">60%</div><div class="l">durable layer live &amp; verified on Neo</div></div>
+      <div class="stat"><div class="n ind">40%</div><div class="l">not wired yet — SSH/tmux · pair · Steer · phone-first</div></div>
+      <div class="stat"><div class="n">34/34</div><div class="l">stuck messages drained by the :8797 bridge spool</div></div>
+      <div class="stat"><div class="n">13</div><div class="l">krog-canonical records · head 08be977f…d5c8c</div></div>
+      <div class="stat"><div class="n">5/5</div><div class="l">draft vm-remote shim tests passing · not seated</div></div>
+      <div class="stat"><div class="n ind">0%</div><div class="l">live interactive from this page — no SSH, pair or Steer in a browser</div></div>
+    </div>
+
+    <div class="score">
+      <div class="scorecard"><div class="big">~90%</div>
+        <div class="bar"><div class="fill" style="width:90%"></div></div>
+        <p><b>Ready now — static / record.</b> Status, manifests, hashes, specs and drop envelopes can be
+           seated today in this space, synced to GitHub Pages, filed to Drive, carried as RTOR manifest
+           entries and RMAIL drops. That is what this section does.</p></div>
+      <div class="scorecard"><div class="big">0%</div>
+        <div class="bar"><div class="fill ind" style="width:0%"></div></div>
+        <p><b>Live interactive — not from a page.</b> SSH into the VM, one-tap pairing, Steer/context
+           telemetry and a phone-first daemon need seated services on Neo / Moto / Pixel. This page records
+           them; it does not pretend to run them.</p></div>
+    </div>
+
+    <h2 style="margin-top:28px"><span class="tick">▸</span> ALREADY BUILT &amp; VERIFIED — THE 60%</h2>
+    <div class="comp">
+      <div class="card"><span class="badge">LIVE · NEO</span><h3>Durable queues &amp; bridges<span class="f">:8752 assm-rsync · :8753 io.rlab.rmail-lan-door · :8797 rmail bridge</span></h3>
+        <p><code>info.rizal.rmail-8797-bridge</code> keeps a durable <code>spool.jsonl</code> paced at 8/min —
+           verified draining <b>34/34</b> stuck messages into the mailbox. Messages queue on disk, so a
+           sleeping device loses nothing; delivery resumes when it wakes.</p></div>
+      <div class="card"><span class="badge">LIVE · RECORD</span><h3>Manifests &amp; RTOR<span class="f">krog-canonical.jsonl · info.rizal.rtor-ghostchain :4986 / :4985</span></h3>
+        <p>The KROG canonical store under <code>~/Desktop/RKLOWD/KROG/</code> holds <b>13 records, head
+           08be977f…d5c8c</b>, chain verified, with the 956-row autotranscript projection rebuilt from it.
+           RTOR/GHOSTCHAIN serve the signed public lane; the QEMU VM is already running on Neo.</p></div>
+      <div class="card"><span class="badge">LIVE · ASSM</span><h3>ASSM crypto primitives<span class="f">p256.py · sessions.py · trusted-devices.json</span></h3>
+        <p>The pairing and session building blocks already exist inside assm-rsync, alongside the v1.0
+           RSCALE-RTOR spec + validator — <b>33/33 tests passing</b> — drafted in
+           <code>/workspace/rscale-rtor-bridge/</code>.</p></div>
+      <div class="card"><span class="badge">GATED · GO</span><h3>Signing gates<span class="f">explicit GO · GHOSTKEY device</span></h3>
+        <p>Live signing and canonical publishes stay gated behind Rizal's explicit GO, executed on his
+           GHOSTKEY device. Nothing in this layer signs, seals or mints on its own — drafts stay labeled
+           unsigned until that pass lands.</p></div>
+    </div>
+
+    <h2 style="margin-top:28px"><span class="tick">▸</span> HALFWAY THERE</h2>
+    <div class="comp">
+      <div class="card"><span class="badge warn">HALF-WIRED</span><h3>Device pairing<span class="f">Connections → Pair · trusted-devices.json</span></h3>
+        <p>assm-rsync already has trusted devices and device approval, but it is not yet wired into a
+           one-tap <code>/rscale/pair</code> flow that also manages SSH keys, replicates over RTOR
+           (<code>info.rizal.rtor-assm-sync</code>, 2a — green under launchd, exit 0), or pairs
+           Pixel / Moto / 17e without Neo.</p></div>
+      <div class="card"><span class="badge warn">HALF-WIRED</span><h3>Autotranscript &amp; Queue mode<span class="f">spool.jsonl · transcript logging</span></h3>
+        <p>Durable queuing and transcript logging exist, so messages don't get lost — but there is no
+           unified runner toggling between <b>Queue</b> (durable, paced) and live <b>Steer</b>
+           (mid-run direction) yet.</p></div>
+    </div>
+
+    <h2 style="margin-top:28px"><span class="tick">▸</span> NOT BUILT / NOT VERIFIED — THE 40%</h2>
+    <div class="comp">
+      <div class="card"><span class="badge ind">NOT WIRED</span><h3>VM SSH + persistent tmux<span class="f">Connections → SSH · RKLOWD VM</span></h3>
+        <p>Key-only openssh-server, a QEMU <code>:22</code> port forward, and an auto-attaching tmux
+           (<code>rklowd</code>) systemd service inside the RKLOWD VM are not verified or set up yet.
+           Neo being offline blocks inspecting the VM's SSH config until it wakes.</p></div>
+      <div class="card"><span class="badge ind">NOT WIRED</span><h3>Live Steer + context meter<span class="f">/rscale/session/meta</span></h3>
+        <p>No session-meta endpoint yet for live token/context usage or mid-run steering. Until it exists,
+           Queue is the honest mode: durable first, steered later.</p></div>
+      <div class="card"><span class="badge ind">NOT SEATED</span><h3>Phone-first + live Krawler<span class="f">Moto + Pixel + 17e · CryptobotorKrawler</span></h3>
+        <p>The :8752 / :8797 bridge lanes currently live on Neo. The standalone Moto/Pixel RSCALE daemon
+           and the live CryptobotorKrawler crawler are not seated yet — ThundR's Krawler role above is the
+           record and the rulebook; the always-on crawler daemon is the missing body.</p></div>
+    </div>
+
+    <h2 style="margin-top:28px"><span class="tick">▸</span> DRAFT VM-REMOTE SHIM — TESTS 5/5 · NOT SEATED</h2>
+    <p class="sub">Drafted Dec 12 in <code>/workspace/rscale-rtor-bridge/vm-remote/</code> on Rizal's order:
+       spec + validator + scripts only. Nothing seated, nothing live, no service started.</p>
+    <div class="loop" aria-label="The vm-remote shim pieces">
+      <div class="step"><div class="k">/rscale/pair</div><div class="d">One-tap pairing over trusted-devices.json + SSH key management, replicated via RTOR assm-sync.</div></div>
+      <div class="step"><div class="k">SESSION META</div><div class="d">/rscale/session/meta — live context/token meter + Steer channel for a running session.</div></div>
+      <div class="step"><div class="k">QUEUE ⇄ STEER</div><div class="d">One runner, two modes: durable Queue by default, live Steer when the session is awake.</div></div>
+      <div class="step"><div class="k">VM SSH/TMUX</div><div class="d">Key-only sshd, QEMU :22 forward, auto-attach tmux rklowd — scripts drafted, VM config unverified.</div></div>
+      <div class="step"><div class="k">GO GATE</div><div class="d">Seating any of it waits for Rizal's GO. Draft tests 5/5; live seating 0%.</div></div>
+    </div>
+
+    <h2 style="margin-top:28px"><span class="tick">▸</span> READY NOW — WHERE IT ALL LANDS</h2>
+    <div class="comp">
+      <div class="card"><span class="badge">SEATED HERE</span><h3>This space + the others<span class="f">RENJIN RSHELL · PURE · RCODE</span></h3>
+        <p>The full 60/40 record, shim status and integration map seat as static sections — done here;
+           the same record syncs to the sibling spaces. Shell answers <code>RSCALE</code> and
+           <code>VMREMOTE</code> from this record.</p></div>
+      <div class="card"><span class="badge">READY NOW</span><h3>Sites + GitHub Pages sync<span class="f">rizal.pw · rizal.info · Pages</span></h3>
+        <p>Static status pages and manifests publish as-is; the export pushes to GitHub main and Pages
+           serves it. Public lane carries signed entries only — no tunnel URLs in the feed, ever.</p></div>
+      <div class="card"><span class="badge">READY NOW</span><h3>Google Drive<span class="f">specs · manifests · packages</span></h3>
+        <p>The RSCALE-RTOR spec, vm-remote draft and status records file to Drive the same way the
+           RZL-ENGINE set did — records and hashes, payloads verified against them.</p></div>
+      <div class="card"><span class="badge warn">GO-GATED</span><h3>RTOR files<span class="f">feed manifest entries · FILES list</span></h3>
+        <p>RSCALE/vm-remote records can ride RTOR as manifest entries and shared files today; canonical
+           publish and signing wait for the GO + GHOSTKEY pass. Unsigned drafts stay labeled unsigned.</p></div>
+      <div class="card"><span class="badge">READY NOW</span><h3>RMAIL<span class="f">entry/exit drops · paced 8/min</span></h3>
+        <p>Status drops and shim records travel as RMAIL envelopes through the :8797 spool at 8/min —
+           the same durable lane that drained 34/34. Private mail stays behind ASSM, never in the feed.</p></div>
+      <div class="card"><span class="badge warn">RECORD ONLY</span><h3>RWALET<span class="f">wallet lane · read-only first</span></h3>
+        <p>The wallet surface takes the record — status, manifests, verify-before-accept — not live
+           signing from a page. Signing stays on Rizal's device under his command; the space never signs.</p></div>
+    </div>
+    <p class="krawl-note">Bottom line, Dec 12: the durable state layer — krog-canonical.jsonl, :8752/:8797 +
+       spool.jsonl, LaunchAgents, RTOR, ASSM — is solid. The missing pieces are the VM SSH/tmux wrapper,
+       the /rscale/pair + Steer/context shim, and moving the RSCALE daemon onto Moto + Pixel so it stays
+       up without Neo. Type <code>RSCALE</code> or <code>VMREMOTE</code> in the shell above.</p>
+  </section>
+
   <!-- ================= GAMEPLAN ================= -->
   <section aria-label="Gameplan">
     <h2><span class="tick">▸</span> GAMEPLAN — PHASES 0–5</h2>
@@ -2448,6 +2570,7 @@ window.THUNDR_INFUSED_DATA = {
     PACKAGES shelf (XRCODE 0.2.1-hybrid package zip, the manual PDF, and the RTUNNEL handoff package — records and hashes only; the zip itself stays private and unhosted) added 2026-11-29.
     RTOR RMAIL section (entry drop envelope prepared and sha256-hashed in the page; exit retrieval scans the live feed and checks sha256 + signature against GHOSTKEY root 7c843e232d28; private lane stays on the private GhostChain behind ASSM) added 2026-11-29.
     RZL-ENGINE 0.2.3-RSHELL set (engine zip 1,761,295 B, full manual, quickstart — records and hashes; the pack is unsigned and signing stays on Rizal's device) filed to Google Drive and the shared spaces, recorded 2026-11-30.
+    THUNDR Cryptobot-or-Krawler panel + DURABLE LAYER / RSCALE section (60% live on Neo — :8752/:8753/:8797 spool 34/34, krog-canonical 13 head 08be977f; 40% not wired — VM SSH/tmux, /rscale/pair, Steer/context, phone-first daemon; draft vm-remote shim tests 5/5 not seated; static/record ready ~90%, live interactive 0%) added 2026-12-12.
   </footer>
 
 </div>
@@ -3659,6 +3782,7 @@ globalThis.RZL_EGG = {
     { keys:['train','loss'], text:'Last recorded train — core v3 on corpus-v1: 60s, 4,762 steps, loss 27.61 → 3.118, held-out 3.138, chain 9 entries, chain_ok true. Training itself runs on-device / in Node, not from this page.' },
     { keys:['xrcode','ghostkey','rkeymaker'], text:'XRCODE 0.2.1-hybrid has GHOSTKEY and RKEYMAKER built in (Linux/RVM), pinned to root 7c843e232d28; tests pass 27/27 and 9/9. GHOSTKEY is check-only — status, verify, manifest, request, attach, releases, convo, postbuild — and XRCODE never signs: releases go build → manifest → unsigned request → the owner signs on the GHOSTKEY device with one typed command, no Face ID. RKEYMAKER runs only with the owner\u2019s --go; private keys stay on the device that made them. Type XRCODE in the shell for the record.' },
     { keys:['krawler','cryptobot-or-krawler','cryptobotor','crawler','torrent crawler','web crawler'], text:'KRAWLER — ThundR as Cryptobot-or-Krawler (Dec 12, 2026): CRAWL the worldwide web + RTOR torrent/feed/GHOSTCHAIN surfaces, pin by pin (UD pin 0, then rizal.pw, then rizal.info, automatic next pin) → VERIFY hashes, signatures and roots before accepting → LABEL relayed vs verified honestly → MIRROR into KROG canonical (13 records, head 08be977f, chain verified) + autotranscript (956 rows) → CARRY back to the RVM machine, offline-first. This page seats the role; it does not crawl from your browser.' },
+    { keys:['rscale','durable layer','durable','vmremote','vm-remote','steer','pairing','phone-first'], text:'RSCALE / durable layer (Dec 12, 2026): ~60% live on Neo — bridges :8752 (assm-rsync), :8753 (rmail-lan-door), :8797 (durable spool.jsonl at 8/min, drained 34/34), krog-canonical 13 records head 08be977f, RTOR/GHOSTCHAIN, ASSM primitives (p256.py, sessions.py, trusted-devices.json), RSCALE-RTOR spec validator 33/33. ~40% not wired: VM SSH/tmux, one-tap /rscale/pair, Steer/context session meta, Queue/Steer runner, phone-first Moto/Pixel daemon + live CryptobotorKrawler. Draft vm-remote shim tests 5/5, not seated. Static/record integration ready now ~90%; live interactive from a page 0%. Type RSCALE or VMREMOTE.' },
     { keys:['cryptobot','trading','trade','bitcoin','crypto'], text:'Cryptobot rules, from the corpus: the bot is a cryptobot and its identity is bound to a ЯID. A cryptobot never signs and never approves on its own. Paper trading comes before live trading and backtesting first. A kill switch stops trading and the stop is recorded. No public blockchain, no real money, no exchange in this build.' }
   ];
   function kbLookup(q){
@@ -3686,6 +3810,8 @@ globalThis.RZL_EGG = {
     '  RTUNNEL ............ RTUNNEL-RSCALE — GHOSTCHAIN straight into RTOR',
     '  FILES .............. the 17e RTOR FILES list — shared files + the RVM build, SAVE on the phone',
     '  RMAIL .............. RTOR RMail — entry drop + exit retrieval, verified against root 7c843e232d28',
+    '  RSCALE ............. durable layer — 60% live on Neo, 40% to wire (pair · Steer · phone-first)',
+    '  VMREMOTE ........... draft vm-remote shim — tests 5/5, not seated, live interactive 0%',
     '  PACKAGES ........... the package shelf — XRCODE zip, manual PDF, RTUNNEL handoff + RZL-ENGINE 0.2.3 (records only)',
     '  RZL-ENGINE ......... RZL-ENGINE 0.2.3-RSHELL — the fused engine pack, in Drive + the shared spaces',
     '  XRCODE ............. XRCODE 0.2.1 — GHOSTKEY + RKEYMAKER, from the manual',
@@ -3719,6 +3845,7 @@ globalThis.RZL_EGG = {
       'RTUNNEL  RSCALE/RVPN read-only lane to Neo → signed RTOR entry rtrackr.rghostchain · proposal approved · waiting on Neo + RSCALE start',
       'FILES  17e RTOR 0.2.3 FILES list — the RVM build rides the GhostChain stream in as a shared file · SAVE keeps it on the phone · SCRIBE feeds the stream, no waiting for Neo',
       'RMAIL  RTOR RMail drop is built into this page — entry drop prepares a sha256-hashed envelope for the stream; exit retrieval reads rizal.pw/rtor/feed.json and checks sha256 + signature against root 7c843e232d28 · private mail stays on the private GhostChain behind ASSM, never in the public feed',
+      'RSCALE  durable layer 60% live on Neo (:8752/:8753/:8797, spool drained 34/34, krog-canonical 13 head 08be977f) · 40% not wired (VM SSH/tmux, /rscale/pair, Steer/context, phone-first daemon) · vm-remote shim drafted, tests 5/5, not seated · type RSCALE',
       'BACKGROUND  the RZL starfield — hard rule for every shell and terminal'
     );
     return lines;
@@ -3847,7 +3974,22 @@ globalThis.RZL_EGG = {
       'PRIVATE LANE  private mail and private builds stay on the private GhostChain behind the ASSM sign-in — they never enter the public feed. Public feed carries public RMail drops only.',
       'RULE  an RMail entry that fails the sha256 or the root-pin signature check is refused, same as every other RTOR entry.'].forEach(function(l){ print(l); });
       return; }
-    if (lower==='rtunnel'||lower==='/rtunnel'||lower==='rscale'||lower==='rtunnel status'||lower==='rtunnel-rscale'){
+    if (lower==='rscale'||lower==='/rscale'||lower==='rscale status'||lower==='durable'||lower==='durable layer'){
+      ['RSCALE — DURABLE LAYER · 60% LIVE ON NEO · Dec 12, 2026 · full record in the DURABLE LAYER section below',
+      'LIVE  :8752 assm-rsync · :8753 io.rlab.rmail-lan-door · :8797 info.rizal.rmail-8797-bridge — durable spool.jsonl paced 8/min, verified draining 34/34 stuck messages',
+      'RECORD  krog-canonical.jsonl 13 records, head 08be977f\u2026d5c8c, chain verified · autotranscript 956 rows · RTOR/GHOSTCHAIN (info.rizal.rtor-ghostchain :4986/:4985) · QEMU VM running on Neo',
+      'ASSM  p256.py · sessions.py · trusted-devices.json in assm-rsync · RSCALE-RTOR spec v1.0 + validator 33/33 · signing + canonical publish gated behind Rizal\u2019s explicit GO',
+      'HALF  pairing has trusted devices + approval but no one-tap /rscale/pair (SSH keys, RTOR replication, Pixel/Moto/17e without Neo) · Queue exists, no unified Queue/Steer runner',
+      'NOT WIRED (~40%)  VM SSH + persistent tmux rklowd · /rscale/session/meta Steer/context meter · phone-first Moto/Pixel RSCALE daemon + live CryptobotorKrawler — none seated',
+      'READY NOW  static/record ~90%: this space, Pages sync, Drive, RTOR manifest (GO-gated, no tunnel URLs), RMAIL drops at 8/min, RWALET record-only. Live interactive from this page: 0%. Type VMREMOTE for the draft shim.'].forEach(function(l){ print(l); });
+      return; }
+    if (lower==='vmremote'||lower==='vm-remote'||lower==='vm remote'||lower==='shim'){
+      ['VMREMOTE — DRAFT SHIM · /workspace/rscale-rtor-bridge/vm-remote/ · drafted Dec 12, 2026',
+      'PIECES  /rscale/pair one-tap pairing + SSH keys over RTOR assm-sync · /rscale/session/meta context meter + Steer · Queue \u21c4 Steer unified runner · VM SSH/tmux scripts (key-only sshd, QEMU :22, auto-attach tmux rklowd)',
+      'TESTS  5/5 passing on the draft. NOT SEATED — no service started, VM SSH config unverified while Neo is offline, seating waits for Rizal\u2019s GO.',
+      'HONEST SPLIT  static/record integration ready now ~90% (spaces, sites/Pages, Drive, RTOR manifest GO-gated, RMAIL 8/min) · live interactive 0% — this page cannot SSH, pair or Steer.'].forEach(function(l){ print(l); });
+      return; }
+    if (lower==='rtunnel'||lower==='/rtunnel'||lower==='rtunnel status'||lower==='rtunnel-rscale'){
       ['RTUNNEL-RSCALE — GHOSTCHAIN STRAIGHT INTO RTOR · Rizal\u2019s proposal, approved 2026-11-29',
       'PRIVATE LANE  RSCALE/RVPN reaches Neo only — read-only: chain health, RTRACKR assets, scrubbed export. No submit, register, ingest, mint, sign or seal through the tunnel.',
       'NO TUNNEL URLS IN THE FEED  the RTOR feed rejects Cloudflare/tunnel URLs — ASSM-RSYNC\u2019s random trycloudflare.com address stays out of the feed too.',
