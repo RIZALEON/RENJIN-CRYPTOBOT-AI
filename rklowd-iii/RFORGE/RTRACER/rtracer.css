@@ -279,3 +279,17 @@ r-tracer .rt-minimal-item.leaving { animation:rt-min-out .22s ease-in both; poin
  r-tracer .rt-pill .rt-count { margin-left:auto; }
  r-tracer .rt-count { margin-left:auto; }
 }
+
+/* RTRACER v2 Direct Two-Way Command Bar */
+.rt-cmdblk{margin:10px 0;padding:8px 10px;border:1px solid rgba(122,109,255,.28);border-radius:8px;background:rgba(12,16,30,.72)}
+.rt-cmdhead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;letter-spacing:.06em;color:#9aa8cc;margin-bottom:6px;flex-wrap:wrap}
+.rt-cmdtabs{display:flex;gap:4px}
+.rt-cmdtab{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#c8d4f0;font:600 10px/1 ui-monospace,monospace;padding:4px 7px;border-radius:5px;cursor:pointer}
+.rt-cmdtab.on{background:rgba(122,109,255,.28);border-color:#7a6dff;color:#fff}
+.rt-cmdbar{display:flex;gap:6px;margin-bottom:6px}
+.rt-cmdin{flex:1;min-width:0;background:rgba(5,8,16,.88);border:1px solid rgba(61,245,143,.28);color:#e8eeff;font:11px ui-monospace,monospace;padding:6px 8px;border-radius:6px}
+.rt-cmdlog{display:flex;flex-direction:column;gap:4px;max-height:140px;overflow-y:auto;font:10px/1.35 ui-monospace,monospace}
+.rt-cmdrow{padding:3px 6px;background:rgba(255,255,255,.03);border-radius:4px;word-break:break-word}
+.rt-cmdok{color:#3df58f;font-weight:700;margin:0 4px}
+.rt-cmderr{color:#ff6b6b;font-weight:700;margin:0 4px}
+.rt-cmddet{color:#8fa0c2;font-size:10px}
