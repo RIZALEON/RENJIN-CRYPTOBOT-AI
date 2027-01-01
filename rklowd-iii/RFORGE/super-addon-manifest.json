@@ -1,0 +1,58 @@
+{
+  "auto_signed": false,
+  "bundled_components": [
+    {
+      "bytes": 14600,
+      "key": "renjin_turbo_tar",
+      "name": "renjin-turbo-unified-20261231.tar.gz",
+      "sha256": "08bbe3bd28bed5294b974b7056314c62bd6cff8e07063dcfd45f3886cd88e539"
+    },
+    {
+      "bytes": 6949,
+      "key": "renjin_pure_rzl_fusion_tar",
+      "name": "renjin-pure-rzl-fusion-20261231.tar.gz",
+      "sha256": "1eaa7feb2bf3a33f708013bee91fc5905caf19f1b1b2ad04f65e4b1566a0118a"
+    },
+    {
+      "bytes": 2926,
+      "key": "rforge_manifest",
+      "name": "rforge-integration-manifest.json",
+      "sha256": "5e994d1172b34bfa0d5e959842cb4b52a64d64b5111ac96dc4cf41c6801f0b97"
+    },
+    {
+      "bytes": 3270,
+      "key": "gh_indep_matrix",
+      "name": "GITHUB-INDEPENDENT-SERVE-MATRIX.json",
+      "sha256": "8254cdb3e329022d6d4c59c88c9835162dbf2d1cfdf335dfdc22c959784e367e"
+    },
+    {
+      "bytes": 3215,
+      "key": "playbook_md",
+      "name": "RCODE-RVM-SPACES-COMMAND-PLAYBOOK.md",
+      "sha256": "98803506d590e51f073ad4421f5cc561a8a4274c2ae8ccf6ac841e6be139f346"
+    }
+  ],
+  "external_quota_note": "Local CLI/hash-chain/console operations have zero rate limits; external cloud/LLM API quotas remain governed by their providers.",
+  "generated_utc": "2027-01-01T05:50:19Z",
+  "ghostkey_pin": "pin:p256:7c843e232d28:ACTIVE",
+  "github_independent_endpoints": [
+    "https://relay.rizal.pw/health",
+    "https://api.rizal.pw/api/v1/health",
+    "https://frankensteinrizal.unstoppable.limo/"
+  ],
+  "promoted": false,
+  "schema": "rzl.super.addon.turbo.v1",
+  "signed": false,
+  "signing_ref": "FLEET-SHARED-RZL111682",
+  "signing_state": "key-custody-gated",
+  "simulated": false,
+  "targets": [
+    "RCODE (Neo 42.9.79 / 17e 42.9.80)",
+    "RVM (sidecar; PIXEL-RVM :6330 untouched)",
+    "RENJIN (0.2.6 / Pure .RZL)",
+    "RMCP (14 seats / 12 MCP tools)",
+    "RFORGE (GitHub c4cb399 + Drive + Neo + 17e + Pixel)"
+  ],
+  "usage_mode": "unlimited-local-offline-zero-quota",
+  "version": "1.0.0-super-addon-20261231"
+}

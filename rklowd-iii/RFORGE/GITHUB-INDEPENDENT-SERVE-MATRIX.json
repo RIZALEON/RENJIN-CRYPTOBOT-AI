@@ -1,0 +1,81 @@
+{
+  "schema": "rzl.github.independent.matrix.v1",
+  "version": "1.0.0-20261231",
+  "signing_ref": "FLEET-SHARED-RZL111682",
+  "signing_state": "key-custody-gated",
+  "ghostkey_pin": "pin:p256:7c843e232d28:ACTIVE",
+  "github_independent_count": 3,
+  "total_endpoints": 5,
+  "endpoints": [
+    {
+      "id": 1,
+      "url": "https://relay.rizal.pw/health",
+      "host": "vercel",
+      "survives_github_outage": true,
+      "note": "Hosted directly on Vercel; Bearer auth command relay (/rtor/inbox, /parcel, /rtor/ack, /rtor/acks fail-closed 401)."
+    },
+    {
+      "id": 2,
+      "url": "https://api.rizal.pw/api/v1/health",
+      "host": "vercel",
+      "survives_github_outage": true,
+      "note": "Hosted directly on Vercel; unified RTOR/RMAIL/autotranscript API."
+    },
+    {
+      "id": 3,
+      "url": "https://rizal.pw/",
+      "host": "github-pages",
+      "survives_github_outage": false,
+      "note": "Currently GitHub Pages; convertible to Vercel by repointing DNS and deploying static builds directly from Neo."
+    },
+    {
+      "id": 4,
+      "url": "https://rizal.info/",
+      "host": "github-pages",
+      "survives_github_outage": false,
+      "note": "Currently GitHub Pages; convertible to Vercel by repointing DNS and deploying static builds directly from Neo."
+    },
+    {
+      "id": 5,
+      "url": "https://frankensteinrizal.unstoppable.limo/",
+      "host": "ud-ipfs-limo",
+      "survives_github_outage": true,
+      "note": "Unstoppable Domains + IPFS via .limo gateway; stays independent of GitHub while CID remains pinned."
+    }
+  ],
+  "device_methods": {
+    "neo": {
+      "status": "GREEN",
+      "local_services": ["kubo:0.36.0", "rwallet:8760", "rmcp:8765", "rtor:8799", "webseed:8977", "webtorrent:8978", "serve-rforge:8787"],
+      "exact_method": "Pin UD/IPFS CID in Kubo 0.36.0; serve RFORGE on 127.0.0.1:8787 via serve-rforge.sh; run local RTOR/webseed/WebTorrent; deploy static builds directly to Vercel when CLI auth is present."
+    },
+    "17e": {
+      "status": "GREEN",
+      "build": "42.9.80 / rmcp-17e-relay-1.1.0",
+      "exact_method": "Active rpipe-poller (not retired :8900) polls relay.rizal.pw and api.rizal.pw over 5G/HTTPS with Bearer auth; RmcpRelayPoller routes into BUNI UI + frame proof + POST /rtor/ack. Already installed and verified live."
+    },
+    "pixel": {
+      "status": "GREEN",
+      "build": "42.9.73 (pixel-ubuntu)",
+      "pixel_rvm_6330": "UNTOUCHED",
+      "exact_method": "Serve ~/RKLOWD/RFORGE locally via SSH port forward (ssh -L 8787:127.0.0.1:8787 pixel-ubuntu) and sync outbound with rweb-poll-handler against relay.rizal.pw / api.rizal.pw; leave PIXEL-RVM (:6330) untouched."
+    },
+    "moto": {
+      "status": "AMBER_ADB_OFFLINE",
+      "build": "vc4373",
+      "exact_method": "Run ud-keepalive:8796 + rweb-sync-handler against relay.rizal.pw and api.rizal.pw (no adb reverse). Reconnect USB/wireless debugging to push latest RFORGE/Turbo/Fusion folders."
+    }
+  },
+  "guardrails": {
+    "no_cloudflare": true,
+    "no_tailscale": true,
+    "no_adb_reverse": true,
+    "no_retired_rpipe_8900": true,
+    "keep_rizal_pw_root_a_intact": true,
+    "pixel_rvm_6330_untouched": true
+  },
+  "simulated": false,
+  "signed": false,
+  "auto_signed": false,
+  "promoted": false
+}
