@@ -1,0 +1,12 @@
+{
+  "name": "rmcp-connector",
+  "version": "0.1.0",
+  "description": "Unified RMCP connector port plugin for pixel-ubuntu (SSH), Vercel relay, GitHub (RKLOWD/RFORGE), and Google Drive send/receive/serve.",
+  "author": {
+    "name": "RIZALEON"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RIZALEON/RENJIN-CRYPTOBOT-AI"
+  }
+}

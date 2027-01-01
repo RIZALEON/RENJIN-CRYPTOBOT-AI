@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/health", "destination": "/api/rmcp?action=health" },
+    { "source": "/api/v1/health", "destination": "/api/rmcp?action=health" }
+  ]
+}

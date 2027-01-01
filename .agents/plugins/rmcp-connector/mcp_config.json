@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "rmcp-connector": {
+      "command": "python3",
+      "args": [
+        "${PLUGIN_DIR}/server/rmcp_mcp_server.py"
+      ],
+      "env": {
+        "RMCP_PORT": "8788",
+        "RMCP_HOST": "127.0.0.1",
+        "PIXEL_SSH_HOST": "pixel-ubuntu",
+        "RMCP_DRIVE_OUTBOX_ID": "1laLwE31ZGZ_n7aWfi4s8913iforpADLh",
+        "RMCP_DRIVE_RFORGE_ID": "1U3aQnwPnzCtuJsFcfXaQd1N_7tXDLeEg",
+        "RMCP_SEAT": "desktop-or-cloud"
+      }
+    }
+  }
+}
