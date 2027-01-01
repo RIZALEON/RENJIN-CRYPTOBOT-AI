@@ -1,0 +1,241 @@
+{
+  "schema": "rzl.rtracer.state.v1",
+  "simulated": true,
+  "source": "example snapshot (not live)",
+  "run_id": "krog-17e-verify-ack",
+  "title": "Test live in-space — KROG → 17e · verify ack",
+  "lane": "RENJIN TURBO RZL",
+  "started_at": "2027-01-01T09:40:00Z",
+  "now_line": "KROG → 17e · verifying ack",
+  "holding": true,
+  "turbo": "unli",
+  "poll_s": 2,
+  "queue": 0,
+  "acks": 3,
+  "accepted": 4,
+  "last_heartbeat": "2027-01-01T09:45:30Z",
+  "ack_sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+  "frame_sha256": "",
+  "entry_sha": "bb04a8d3e1c7",
+  "indicators": {
+    "vercel_relay": "ok",
+    "rpipe_17e": "ok",
+    "parcel": "ok",
+    "ack": "ok"
+  },
+  "steps": [
+    {
+      "key": "probe_17e",
+      "label": "Probe 17e",
+      "status": "done",
+      "op": "ping",
+      "seat": "17e",
+      "space_rid": "ASSM · SPACE-RID · 17e",
+      "command": "ping 17e probe",
+      "bytes_in": 64,
+      "bytes_out": 212,
+      "output": [
+        "rcode_hello 17e · seat answered",
+        "bridge_health ok · relay health ok"
+      ],
+      "exit_code": 0,
+      "ack_sha256": "3f9a1c07d2b84e61a5c0f7e29d3b6a18c4e5f60718293a4b5c6d7e8f90a1b2c3",
+      "frame_sha256": "",
+      "receipt": "file:///RKLOWD/RTRACER-20270101/receipts/probe_17e.json",
+      "started_at": "2027-01-01T09:40:00Z",
+      "ended_at": "2027-01-01T09:40:04Z",
+      "mode": "unli turbo · 2s",
+      "lane": "KROG → RMCP",
+      "token_present": false
+    },
+    {
+      "key": "fix_poller",
+      "label": "Fix poller",
+      "status": "done",
+      "op": "rcode_hello",
+      "seat": "17e",
+      "space_rid": "ASSM · SPACE-RID · 17e",
+      "command": "rcode_hello poller · cadence 2s",
+      "bytes_in": 88,
+      "bytes_out": 140,
+      "output": [
+        "poller cadence set · 2s",
+        "queue drained · queue0"
+      ],
+      "exit_code": 0,
+      "ack_sha256": "8b2d4e6f80a1c3e5f7091b3d5f7a9c1e3f5a7b9d1f3a5c7e9f1b3d5f7a9c1e3",
+      "frame_sha256": "",
+      "receipt": "file:///RKLOWD/RTRACER-20270101/receipts/fix_poller.json",
+      "started_at": "2027-01-01T09:40:04Z",
+      "ended_at": "2027-01-01T09:40:11Z",
+      "mode": "unli turbo · 2s",
+      "lane": "KROG → RMCP",
+      "token_present": false
+    },
+    {
+      "key": "run_probe",
+      "label": "Run poll",
+      "status": "done",
+      "op": "ping",
+      "seat": "17e",
+      "space_rid": "ASSM · SPACE-RID · 17e",
+      "command": "ping 17e run_probe",
+      "bytes_in": 72,
+      "bytes_out": 188,
+      "output": [
+        "probe 7 legs · parcel delivered",
+        "readback queue0"
+      ],
+      "exit_code": 0,
+      "ack_sha256": "c5e7a9b1d3f507192b3d5f7a9c1e3f5a7b9d1f3a5c7e9f1b3d5f7a9c1e3f5a7",
+      "frame_sha256": "",
+      "receipt": "file:///RKLOWD/RTRACER-20270101/receipts/run_probe.json",
+      "started_at": "2027-01-01T09:40:11Z",
+      "ended_at": "2027-01-01T09:40:19Z",
+      "mode": "unli turbo · 2s",
+      "lane": "KROG → RMCP",
+      "token_present": false
+    },
+    {
+      "key": "verify_ack",
+      "label": "Verify ack",
+      "status": "active",
+      "op": "ping",
+      "seat": "17e",
+      "space_rid": "ASSM · SPACE-RID · 17e",
+      "command": "ping 17e verify_ack",
+      "bytes_in": 72,
+      "bytes_out": 0,
+      "output": [
+        "waiting for ack_sha256…"
+      ],
+      "exit_code": null,
+      "ack_sha256": "",
+      "frame_sha256": "",
+      "receipt": "",
+      "started_at": "2027-01-01T09:45:20Z",
+      "ended_at": "",
+      "mode": "unli turbo · 2s",
+      "lane": "KROG → RMCP",
+      "token_present": false
+    },
+    {
+      "key": "capture_buni",
+      "label": "BUNI frame",
+      "status": "pending",
+      "op": "frame",
+      "seat": "BUNI",
+      "space_rid": "ASSM · SPACE-RID · BUNI",
+      "command": "frame BUNI",
+      "bytes_in": 0,
+      "bytes_out": 0,
+      "output": [],
+      "exit_code": null,
+      "ack_sha256": "",
+      "frame_sha256": "",
+      "receipt": "",
+      "started_at": "",
+      "ended_at": "",
+      "mode": "unli turbo · 2s",
+      "lane": "KROG → RMCP",
+      "token_present": false
+    }
+  ],
+  "seats": [
+    "17e",
+    "buni",
+    "krog",
+    "moto",
+    "neo",
+    "pixel",
+    "rdragon",
+    "renjin",
+    "rvm",
+    "terminal",
+    "thundr",
+    "wusa",
+    "xcode",
+    "xrcode"
+  ],
+  "registry": [
+    {
+      "app": "RCODE",
+      "seat": "Neo",
+      "version": "42.9.78",
+      "fly": "status line + allowlisted ops",
+      "update": false
+    },
+    {
+      "app": "RCODE",
+      "seat": "17e",
+      "version": "42.9.74",
+      "fly": "status line + allowlisted ops",
+      "update": true,
+      "newest": "42.9.78"
+    },
+    {
+      "app": "RCODE",
+      "seat": "Moto",
+      "version": "42.9.73",
+      "fly": "status line + allowlisted ops",
+      "update": true,
+      "newest": "42.9.78"
+    },
+    {
+      "app": "RENJIN",
+      "seat": "17e",
+      "version": "0.2.6",
+      "fly": "glance: checkpoint, lessons, loss",
+      "update": false
+    },
+    {
+      "app": "RENJIN",
+      "seat": "Moto",
+      "version": "1.0.0-android.5",
+      "fly": "glance: checkpoint, lessons, loss",
+      "update": false
+    },
+    {
+      "app": "RENJIN",
+      "seat": "Pixel",
+      "version": "1.0.4",
+      "fly": "glance: checkpoint, lessons, loss",
+      "update": false
+    },
+    {
+      "app": "RDRAGON",
+      "seat": "17e",
+      "version": "1.0.6.8",
+      "fly": "dock tile + @seat composer",
+      "update": false
+    }
+  ],
+  "feed": [
+    {
+      "at": "2027-01-01T09:45:30Z",
+      "badge": "NOW",
+      "text": "KROG → 17e · verifying ack · waiting for ack_sha256"
+    },
+    {
+      "at": "2027-01-01T09:40:19Z",
+      "badge": "FEED",
+      "text": "Run poll · done on ack_sha256 c5e7a9b1d3f5"
+    },
+    {
+      "at": "2027-01-01T09:40:11Z",
+      "badge": "FEED",
+      "text": "Fix poller · done on ack_sha256 8b2d4e6f80a1"
+    },
+    {
+      "at": "2027-01-01T09:40:04Z",
+      "badge": "FEED",
+      "text": "Probe 17e · done on ack_sha256 3f9a1c07d2b8"
+    },
+    {
+      "at": "2027-01-01T09:40:00Z",
+      "badge": "LIVE",
+      "text": "Run started · UNLI TURBO 2s · token_present false"
+    }
+  ],
+  "limits": "none"
+}

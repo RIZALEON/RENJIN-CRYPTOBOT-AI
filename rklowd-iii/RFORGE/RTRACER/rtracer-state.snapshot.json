@@ -1,0 +1,226 @@
+{
+  "schema": "rzl.rtracer.state.v1",
+  "limits": "none",
+  "simulated": true,
+  "source": "snapshot: thundr-widget-state.json, shell_routes.json",
+  "snapshot": true,
+  "run_id": "rmcp-snapshot",
+  "title": "RMCP snapshot — KROG → 17e · THUNDR SHELL",
+  "lane": "RENJIN TURBO RZL",
+  "started_at": "2027-01-01T02:29:39Z",
+  "now_line": "RMCP snapshot · 0/5 proved · acks_mirror 0",
+  "holding": true,
+  "turbo": "unli",
+  "poll_s": 2,
+  "queue": 0,
+  "acks": 0,
+  "accepted": 0,
+  "last_heartbeat": "2027-01-01T02:29:39Z",
+  "ack_sha256": "",
+  "frame_sha256": "",
+  "entry_sha": "6fa6729cdfc578f98337d8010b86a6ac44921b1f1bd684203b7d0f9bbf7d1fe5",
+  "indicators": {
+    "vercel_relay": "unknown",
+    "rpipe_17e": "warn",
+    "parcel": "warn",
+    "ack": "warn"
+  },
+  "steps": [
+    {
+      "key": "probe_17e",
+      "label": "Probe 17e",
+      "status": "pending",
+      "op": "ping",
+      "seat": "17e",
+      "space_rid": "ASSM · SPACE-RID · 17e",
+      "command": "ping 17e",
+      "bytes_in": 0,
+      "bytes_out": 0,
+      "output": [],
+      "exit_code": null,
+      "ack_sha256": "",
+      "frame_sha256": "",
+      "receipt": "",
+      "started_at": "",
+      "ended_at": "",
+      "mode": "unli turbo · 2s",
+      "lane": "KROG → RMCP",
+      "token_present": false
+    },
+    {
+      "key": "fix_poller",
+      "label": "Fix poller",
+      "status": "pending",
+      "op": "rcode_hello",
+      "seat": "17e",
+      "space_rid": "ASSM · SPACE-RID · 17e",
+      "command": "rcode_hello 17e",
+      "bytes_in": 0,
+      "bytes_out": 0,
+      "output": [],
+      "exit_code": null,
+      "ack_sha256": "",
+      "frame_sha256": "",
+      "receipt": "",
+      "started_at": "",
+      "ended_at": "",
+      "mode": "unli turbo · 2s",
+      "lane": "KROG → RMCP",
+      "token_present": false
+    },
+    {
+      "key": "run_probe",
+      "label": "Run poll",
+      "status": "pending",
+      "op": "ping",
+      "seat": "17e",
+      "space_rid": "ASSM · SPACE-RID · 17e",
+      "command": "ping 17e",
+      "bytes_in": 0,
+      "bytes_out": 0,
+      "output": [],
+      "exit_code": null,
+      "ack_sha256": "",
+      "frame_sha256": "",
+      "receipt": "",
+      "started_at": "",
+      "ended_at": "",
+      "mode": "unli turbo · 2s",
+      "lane": "KROG → RMCP",
+      "token_present": false
+    },
+    {
+      "key": "verify_ack",
+      "label": "Verify ack",
+      "status": "pending",
+      "op": "ping",
+      "seat": "17e",
+      "space_rid": "ASSM · SPACE-RID · 17e",
+      "command": "ping 17e",
+      "bytes_in": 0,
+      "bytes_out": 0,
+      "output": [],
+      "exit_code": null,
+      "ack_sha256": "",
+      "frame_sha256": "",
+      "receipt": "",
+      "started_at": "",
+      "ended_at": "",
+      "mode": "unli turbo · 2s",
+      "lane": "KROG → RMCP",
+      "token_present": false
+    },
+    {
+      "key": "capture_buni",
+      "label": "BUNI frame",
+      "status": "pending",
+      "op": "frame",
+      "seat": "BUNI",
+      "space_rid": "ASSM · SPACE-RID · BUNI",
+      "command": "frame BUNI",
+      "bytes_in": 0,
+      "bytes_out": 0,
+      "output": [],
+      "exit_code": null,
+      "ack_sha256": "",
+      "frame_sha256": "",
+      "receipt": "",
+      "started_at": "",
+      "ended_at": "",
+      "mode": "unli turbo · 2s",
+      "lane": "KROG → RMCP",
+      "token_present": false
+    }
+  ],
+  "seats": [
+    "17e",
+    "buni",
+    "krog",
+    "moto",
+    "neo",
+    "pixel",
+    "rdragon",
+    "renjin",
+    "rvm",
+    "terminal",
+    "thundr",
+    "wusa",
+    "xcode",
+    "xrcode"
+  ],
+  "registry": [
+    {
+      "app": "RCODE",
+      "seat": "Neo",
+      "version": "42.9.78",
+      "fly": "status line + allowlisted ops",
+      "update": false
+    },
+    {
+      "app": "RCODE",
+      "seat": "17e",
+      "version": "42.9.74",
+      "fly": "status line + allowlisted ops",
+      "update": true,
+      "newest": "42.9.78"
+    },
+    {
+      "app": "RCODE",
+      "seat": "Moto",
+      "version": "42.9.73",
+      "fly": "status line + allowlisted ops",
+      "update": true,
+      "newest": "42.9.78"
+    },
+    {
+      "app": "RENJIN",
+      "seat": "17e",
+      "version": "0.2.6",
+      "fly": "glance: checkpoint, lessons, loss",
+      "update": false
+    },
+    {
+      "app": "RENJIN",
+      "seat": "Moto",
+      "version": "1.0.0-android.5",
+      "fly": "glance: checkpoint, lessons, loss",
+      "update": false
+    },
+    {
+      "app": "RENJIN",
+      "seat": "Pixel",
+      "version": "1.0.4",
+      "fly": "glance: checkpoint, lessons, loss",
+      "update": false
+    },
+    {
+      "app": "RDRAGON",
+      "seat": "17e",
+      "version": "1.0.6.8",
+      "fly": "dock tile + @seat composer",
+      "update": false
+    }
+  ],
+  "feed": [
+    {
+      "at": "2027-01-01T02:29:39Z",
+      "badge": "FEED",
+      "text": "snapshot rmcp-unified-connector-1.0.0 · ledger 2 entries · ok · seats 14"
+    },
+    {
+      "at": "2027-01-01T02:29:39Z",
+      "badge": "FEED",
+      "text": "spool: inbox_pending 0 · acks_mirror 0 · outbox_receipts 0 · shell_spool absent (0 queued, 0 receipts)"
+    },
+    {
+      "at": "2027-01-01T02:29:39Z",
+      "badge": "FEED",
+      "text": "note: com.apple.security.app-sandbox=true blocks thundr-pointer helper in 42.9.78; RVMThundRFlyAddon rebuild pending"
+    },
+    {
+      "at": "2027-01-01T09:55:40.675793+00:00",
+      "badge": "FEED",
+      "text": "routes RCODE-RMCP-SHELL-BRIDGE-1 1.1.0 · shells 9"
+    }
+  ]
+}

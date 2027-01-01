@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RTRACER · Execution Trace</title>
+<link rel="stylesheet" href="rtracer.css">
+<style>
+  html,body{margin:0;background:#030704;color:#c9ffe0;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+  body{min-height:100vh;background-image:radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1px 1px at 70% 60%,rgba(255,255,255,.4),transparent 60%),radial-gradient(1px 1px at 45% 85%,rgba(167,139,250,.5),transparent 60%);background-size:300px 300px}
+  .page{max-width:1180px;margin:0 auto;padding:10px 6px 30px}
+  .page h1{font-size:14px;letter-spacing:.12em;color:#a78bfa;margin:6px 10px}
+  .grid{display:grid;gap:14px}
+  @media (min-width:900px){ .grid.two{grid-template-columns:390px 1fr;align-items:start} }
+  body.min-demo .page{padding-top:28px}
+  body.min-demo .page h1{display:none}
+  .demo-sim{margin:18px 2px;color:#f5b942;font-size:10px;letter-spacing:.12em;opacity:.8}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>RTRACER · RCODE / RDRAGON EXECUTION TRACE</h1>
+  <div class="grid" id="grid">
+    <!-- Collapsed Live Status Pill -->
+    <r-tracer id="pill" theme="bracket" demo="true"></r-tracer>
+    <!-- Expanded Execution Trace Drawer -->
+    <r-tracer id="drawer" theme="bracket" expanded="true" demo="true"></r-tracer>
+  </div>
+</div>
+<script src="rtracer.js"></script>
+<script>
+  // Query options for hosts and screenshots:
+  //   ?mode=minimal|full  ?theme=fluid|bracket  ?view=registry|seats|trace  ?only=pill|drawer  ?src=<state url>  ?stream=<sse url>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var els = Array.prototype.slice.call(document.querySelectorAll("r-tracer"));
+    if (q.get("theme")) els.forEach(function (e) { e.setAttribute("theme", q.get("theme")); });
+    if (q.get("view")) els.forEach(function (e) { e.setAttribute("view", q.get("view")); });
+    var only = q.get("only");
+    if (only) els.forEach(function (e) { if (e.id !== only) e.remove(); });
+    var mode = q.get("mode");
+    if (mode === "minimal") {
+      var keep = document.getElementById("drawer") || document.querySelector("r-tracer");
+      Array.prototype.slice.call(document.querySelectorAll("r-tracer")).forEach(function (e) { if (e !== keep) e.remove(); });
+      if (keep) keep.setMode("minimal");
+      document.body.classList.add("min-demo");
+      var sim = document.createElement("div");
+      sim.className = "demo-sim";
+      document.getElementById("grid").appendChild(sim);
+      function updateSim() { sim.textContent = keep && keep.src.mode === "live" ? "" : "SIMULATION"; }
+      updateSim();
+      setInterval(updateSim, 1000);
+    } else if (mode) els.forEach(function (e) { e.setMode(mode); });
+    if (q.get("layout") === "two") document.getElementById("grid").classList.add("two");
+    if (q.get("src")) els.forEach(function (e) { e.removeAttribute("demo"); e.load(q.get("src")); });
+    if (q.get("stream")) els.forEach(function (e) { e.stream(q.get("stream")); });
+    if (q.get("select")) els.forEach(function (e) { e.ui.selected = q.get("select"); e.render(); });
+  })();
+</script>
+</body>
+</html>

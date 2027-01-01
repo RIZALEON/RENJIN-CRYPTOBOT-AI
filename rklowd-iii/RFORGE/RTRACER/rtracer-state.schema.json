@@ -1,0 +1,407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rzl.rtracer.state.v1",
+  "title": "RTRACER state contract",
+  "type": "object",
+  "required": [
+    "schema",
+    "steps",
+    "now_line",
+    "last_heartbeat"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rzl.rtracer.state.v1"
+    },
+    "simulated": {
+      "type": "boolean",
+      "description": "true (or absent) => the UI shows the SIMULATION / SNAPSHOT badge. Only simulated:false from a reachable live source shows LIVE."
+    },
+    "source": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "lane": {
+      "enum": [
+        "RENJIN TURBO RZL",
+        "KROG",
+        "THUNDR",
+        "GEMINI",
+        "MUSE"
+      ]
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "now_line": {
+      "type": "string"
+    },
+    "holding": {
+      "type": "boolean"
+    },
+    "turbo": {
+      "const": "unli",
+      "description": "UNLI TURBO is permanent; the UI polls every 2 s and never pauses."
+    },
+    "poll_s": {
+      "type": "number"
+    },
+    "queue": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "acks": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "accepted": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "last_heartbeat": {
+      "type": [
+        "string",
+        "number"
+      ],
+      "description": "ISO-8601 or epoch seconds/ms. Shown as heartbeat age only; never used to downgrade a step."
+    },
+    "ack_sha256": {
+      "type": "string",
+      "pattern": "^$|^[0-9a-fA-F]{8,128}$"
+    },
+    "frame_sha256": {
+      "type": "string",
+      "pattern": "^$|^[0-9a-fA-F]{8,128}$"
+    },
+    "entry_sha": {
+      "type": "string"
+    },
+    "indicators": {
+      "type": "object",
+      "properties": {
+        "vercel_relay": {
+          "$ref": "#/$defs/led"
+        },
+        "rpipe_17e": {
+          "$ref": "#/$defs/led"
+        },
+        "parcel": {
+          "$ref": "#/$defs/led"
+        },
+        "ack": {
+          "$ref": "#/$defs/led"
+        }
+      },
+      "additionalProperties": false
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "$ref": "#/$defs/step"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "const": "probe_17e"
+              }
+            },
+            "required": [
+              "key"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "const": "fix_poller"
+              }
+            },
+            "required": [
+              "key"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "const": "run_probe"
+              }
+            },
+            "required": [
+              "key"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "const": "verify_ack"
+              }
+            },
+            "required": [
+              "key"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "const": "capture_buni"
+              }
+            },
+            "required": [
+              "key"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ],
+      "description": "The five keyed steps probe_17e, fix_poller, run_probe, verify_ack, capture_buni, plus any additional steps. All steps are displayed; none are truncated."
+    },
+    "seats": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "registry": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "app",
+          "seat",
+          "version"
+        ],
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "seat": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "fly": {
+            "type": "string"
+          },
+          "update": {
+            "type": "boolean"
+          },
+          "newest": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "feed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "badge": {
+            "enum": [
+              "NOW",
+              "FEED",
+              "LIVE",
+              "WARN"
+            ]
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Unlimited feed buffer; every line is rendered (long feeds are windowed for rendering only)."
+    }
+  },
+  "$defs": {
+    "led": {
+      "enum": [
+        "ok",
+        "warn",
+        "bad",
+        "unknown"
+      ]
+    },
+    "step": {
+      "type": "object",
+      "required": [
+        "key",
+        "status"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "probe_17e | fix_poller | run_probe | verify_ack | capture_buni | any additional step key"
+        },
+        "label": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "active",
+            "done"
+          ],
+          "description": "Claimed status. The UI shows done only when the proof hash is present (ack_sha256, or frame_sha256 for capture_buni); otherwise a claimed done is shown as active."
+        },
+        "op": {
+          "enum": [
+            "rcode_hello",
+            "type_text",
+            "press_button",
+            "press_enter",
+            "frame",
+            "learn_skill",
+            "learn_lesson",
+            "rmail.msg",
+            "ping"
+          ]
+        },
+        "seat": {
+          "type": "string"
+        },
+        "space_rid": {
+          "type": "string"
+        },
+        "command": {
+          "type": "string",
+          "description": "Read-only display string, shown in full."
+        },
+        "bytes_in": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes_out": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exit_code": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "ack_sha256": {
+          "type": "string",
+          "pattern": "^$|^[0-9a-fA-F]{8,128}$"
+        },
+        "frame_sha256": {
+          "type": "string",
+          "pattern": "^$|^[0-9a-fA-F]{8,128}$"
+        },
+        "receipt": {
+          "type": "string",
+          "pattern": "^$|^file://"
+        },
+        "started_at": {
+          "type": "string"
+        },
+        "ended_at": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "lane": {
+          "type": "string"
+        },
+        "token_present": {
+          "const": false,
+          "description": "RTRACER never reads tokens; this flag is always false."
+        },
+        "legs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional sub-legs of a step; every leg is shown."
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "shell"
+            ]
+          },
+          {
+            "required": [
+              "cmd"
+            ]
+          },
+          {
+            "required": [
+              "exec"
+            ]
+          },
+          {
+            "required": [
+              "bash"
+            ]
+          },
+          {
+            "required": [
+              "token"
+            ]
+          },
+          {
+            "required": [
+              "secret"
+            ]
+          },
+          {
+            "required": [
+              "password"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "limits": "none",
+  "description": "RTRACER state contract. limits: none (Rizal, Jan 1 2027): no buffer or line caps, no trimming, no TTL stale downgrade, no pause when hidden, UNLI TURBO permanent at a 2 s poll with instant push via setState, Server-Sent Events (RTRACER.stream) or postMessage {type:'rtracer:setState'}. Steps move pending -> active -> done; done requires the proof hash. Extra steps beyond the five keyed steps are allowed and all are shown."
+}
