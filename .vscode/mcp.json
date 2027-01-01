@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "rmcp-rpipe-token",
+      "description": "RMCP bearer token (RMCP_RPIPE_TOKEN) for https://relay.rizal.pw/api/mcp. Entered at prompt time; never committed.",
+      "password": true
+    }
+  ],
+  "servers": {
+    "rklowd-rmcp": {
+      "type": "http",
+      "url": "https://relay.rizal.pw/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:rmcp-rpipe-token}"
+      }
+    }
+  }
+}

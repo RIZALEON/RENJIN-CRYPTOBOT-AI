@@ -109,7 +109,9 @@ def get_status() -> dict[str, Any]:
             "drive_outbox_id": os.environ.get("RMCP_DRIVE_OUTBOX_ID", "1laLwE31ZGZ_n7aWfi4s8913iforpADLh"),
             "drive_rforge_id": os.environ.get("RMCP_DRIVE_RFORGE_ID", "1U3aQnwPnzCtuJsFcfXaQd1N_7tXDLeEg"),
             "vercel_url_configured": bool(os.environ.get("VERCEL_RMCP_URL")),
-            "relay_token_configured": bool(os.environ.get("RMCP_RELAY_TOKEN")),
+            "relay_token_configured": bool(relay_token()),
+            "relay_token_source": relay_token_source(),
+            "rmcp_endpoint": RMCP_CANONICAL_PATH,
             "rforge_present": (rforge_dir / "RFORGE.html").is_file(),
         },
         "signature_state": "unsigned",
@@ -117,6 +119,44 @@ def get_status() -> dict[str, Any]:
         "timestamp": utc_now_iso(),
     }
 
+
+
+# Canonical RMCP endpoint on the RWEB relay (relay.rizal.pw). /api/rmcp is a
+# backward-compatible alias of the same handler on the relay.
+RMCP_CANONICAL_PATH = "/api/mcp"
+RMCP_ALIAS_PATH = "/api/rmcp"
+
+
+def relay_token() -> str:
+    """Bearer token for the relay RMCP endpoint: RMCP_RPIPE_TOKEN first, RMCP_RELAY_TOKEN fallback."""
+    return (os.environ.get("RMCP_RPIPE_TOKEN") or os.environ.get("RMCP_RELAY_TOKEN") or "").strip()
+
+
+def relay_token_source() -> str:
+    """Name (never the value) of the env var that supplies the relay token."""
+    if (os.environ.get("RMCP_RPIPE_TOKEN") or "").strip():
+        return "RMCP_RPIPE_TOKEN"
+    if (os.environ.get("RMCP_RELAY_TOKEN") or "").strip():
+        return "RMCP_RELAY_TOKEN"
+    return "unset"
+
+
+def rmcp_forward_envelope(parcel: dict[str, Any]) -> dict[str, Any]:
+    """Wrap an unsigned RMCP parcel as a JSON-RPC tools/call for the canonical /api/mcp handler."""
+    note = json.dumps(parcel, sort_keys=True, separators=(",", ":"))
+    return {
+        "jsonrpc": "2.0",
+        "id": str(parcel.get("parcel_id", "rmcp-forward")),
+        "method": "tools/call",
+        "params": {
+            "name": "xrcode_envelope_dispatch",
+            "arguments": {
+                "target": str(parcel.get("target_seat", "")),
+                "action": str(parcel.get("op", "")),
+                "note": note[:4096],
+            },
+        },
+    }
 
 def make_parcel(
     parcel_id: str,
@@ -175,13 +215,13 @@ def send_parcel(
 
     if forward_vercel:
         base_url = os.environ.get("VERCEL_RMCP_URL", "").rstrip("/")
-        token = os.environ.get("RMCP_RELAY_TOKEN", "")
+        token = relay_token()
         if not base_url:
             result["forwards"]["vercel"] = {"ok": False, "error": "VERCEL_RMCP_URL not set"}
         else:
             req = urllib.request.Request(
-                f"{base_url}/api/rmcp?action=send",
-                data=json.dumps(parcel).encode("utf-8"),
+                f"{base_url}{RMCP_CANONICAL_PATH}",
+                data=json.dumps(rmcp_forward_envelope(parcel)).encode("utf-8"),
                 headers={
                     "Content-Type": "application/json",
                     **({"Authorization": f"Bearer {token}"} if token else {}),

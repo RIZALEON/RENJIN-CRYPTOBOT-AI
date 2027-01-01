@@ -31,7 +31,7 @@ class RmcoHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _check_auth(self) -> bool:
-        expected = os.environ.get("RMCP_RELAY_TOKEN", "")
+        expected = rmcp_core.relay_token()  # RMCP_RPIPE_TOKEN first, RMCP_RELAY_TOKEN fallback
         if not expected:
             return True
         auth = self.headers.get("Authorization", "")
