@@ -11,7 +11,11 @@
         "PIXEL_SSH_HOST": "pixel-ubuntu",
         "RMCP_DRIVE_OUTBOX_ID": "1laLwE31ZGZ_n7aWfi4s8913iforpADLh",
         "RMCP_DRIVE_RFORGE_ID": "1U3aQnwPnzCtuJsFcfXaQd1N_7tXDLeEg",
-        "RMCP_SEAT": "desktop-or-cloud"
+        "RMCP_SEAT": "desktop-or-cloud",
+        "RMCP_CANONICAL_ENDPOINT": "https://relay.rizal.pw/api/mcp",
+        "RMCP_ALIAS_ENDPOINT": "https://relay.rizal.pw/api/rmcp",
+        "RMCP_TOKEN_ENV": "RMCP_RPIPE_TOKEN",
+        "RMCP_TOKEN_ENV_FALLBACK": "RMCP_RELAY_TOKEN"
       }
     }
   }
