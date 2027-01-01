@@ -258,7 +258,7 @@
       var self = this;
       try {
         this.src.es = new EventSource(url);
-        this.src.es.onmessage = function (ev) { try { var o = JSON.parse(ev.data); var keep = self.src.mode; self.setState(o); self.src.mode = o && o.simulated === false ? "live" : "snapshot"; self.render(); } catch (e) {} };
+        var onEvt = function (ev) { try { var o = JSON.parse(ev.data); self.setState(o); self.src.mode = o && o.simulated === false ? "live" : "snapshot"; self.render(); } catch (e) {} }; this.src.es.onmessage = onEvt; this.src.es.addEventListener("state", onEvt);
         this.src.es.onerror = function () { /* polling continues regardless */ };
         return true;
       } catch (e) { return false; }
@@ -359,7 +359,9 @@
       else if (act === "select") { this.ui.selected = b.getAttribute("data-key"); this.ui.view = "trace"; this.render(); }
       else if (act === "probe") this.probeNow();
       else if (act === "force") this.forcePoll();
-      else if (act === "clear") this.clearBuffer();
+      else if (act === "cmd-lane") { this.ui.cmdLane = b.getAttribute("data-val") || "rvm"; this.render(); return; }
+      if (act === "send-cmd") { this._sendDirectCmd(); return; }
+      if (act === "clear") this.clearBuffer();
       else if (act === "demo") this.startDemo();
       ev.stopPropagation();
     }
@@ -560,7 +562,7 @@ _seedRenjinDemo() {
       if (this.ui.view === "registry") html += this._registry();
       else if (this.ui.view === "seats") html += this._seats();
       else html += this._trace(d);
-      html += this._feed() +
+      html += this._directCmds() + this._feed() +
         '<div class="rt-foot"><span>RTRACER ' + VERSION + " · " + esc(this.ui.lane) + " · RENJIN | KROG | THUNDR | GEMINI | MUSE</span><span>" + (this.src.mode === "live" ? "live source" : "simulated values · not live readings") + "</span></div>" +
         "</section>";
       return html;
