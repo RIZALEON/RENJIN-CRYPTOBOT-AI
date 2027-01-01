@@ -23,7 +23,7 @@
     ]
   },
   "rforge_core": {
-    "RFORGE.html": "2a904be37d35737311fc7d1a10ebc837549b865ae0b58cf3a36eaf123dce61ea",
+    "RFORGE.html": "e3373418d8d5ab3208ee7b1c9525950184b11f1e98407ee2181fafda32ab9e2b",
     "RFORGE.md": "68199d268d533cb945a020b0532cef5e4745ddc7c92df8854611b378a7e0e522",
     "serve-rforge.sh": "1fa64b730d474b062dba9ea69df278998f451c05cd3fdc6d4ae1daf9d0f4d9d5"
   },
@@ -49,14 +49,118 @@
     "https://frankensteinrizal.unstoppable.limo/",
     "https://rizaleon.github.io/RENJIN-CRYPTOBOT-AI/renjin-complete-build/rshell/RSHELL-RENJIN.html"
   ],
-  "devices": ["neo", "17e", "moto", "pixel"],
+  "devices": [
+    "neo",
+    "17e",
+    "moto",
+    "pixel"
+  ],
   "seats": [
-    "neo", "17e", "pixel", "moto", "wusa",
-    "buni", "krog", "thundr", "renjin", "rdragon",
-    "xrcode", "xcode", "rvm", "terminal"
+    "neo",
+    "17e",
+    "pixel",
+    "moto",
+    "wusa",
+    "buni",
+    "krog",
+    "thundr",
+    "renjin",
+    "rdragon",
+    "xrcode",
+    "xcode",
+    "rvm",
+    "terminal"
   ],
   "simulated": false,
   "signed": false,
   "auto_signed": false,
-  "promoted": false
+  "promoted": false,
+  "rmcp_copilot_link_20270101": {
+    "updated_mt": "2027-01-01",
+    "owner_command": "get gopilot rforge rmcp all on board synced and linked up dialed in",
+    "rmcp_canonical_endpoint": "https://relay.rizal.pw/api/mcp",
+    "rmcp_alias_endpoint": "https://relay.rizal.pw/api/rmcp",
+    "rmcp_token_env": "RMCP_RPIPE_TOKEN",
+    "rmcp_token_env_fallback": "RMCP_RELAY_TOKEN",
+    "live_route_checks": {
+      "GET /api/mcp": 405,
+      "POST unauth /api/mcp": 401,
+      "GET /api/rmcp": 405,
+      "POST unauth /api/rmcp": 401
+    },
+    "copilot_registration": [
+      {
+        "repo": "RIZALEON/RENJIN-CRYPTOBOT-AI",
+        "pr": "https://github.com/RIZALEON/RENJIN-CRYPTOBOT-AI/pull/3",
+        "merge": "d83d0b48171636374a5c41492d3e00520ec3e3d3",
+        "files": [
+          ".vscode/mcp.json",
+          ".github/copilot-instructions.md"
+        ],
+        "plugin_fix": "rmcp-connector forwards to /api/mcp"
+      },
+      {
+        "repo": "RIZALEON/rtor-relay-vercel",
+        "pr": "https://github.com/RIZALEON/rtor-relay-vercel/pull/2",
+        "merge": "4a660af2c590f47408de0014e0de9afe0e5ccf18",
+        "files": [
+          ".vscode/mcp.json",
+          ".github/copilot-instructions.md",
+          "vercel.json (/api/rmcp alias)"
+        ]
+      },
+      {
+        "repo": "RIZALEON/rzl-api-vercel",
+        "pr": "https://github.com/RIZALEON/rzl-api-vercel/pull/1",
+        "merge": "e28d6ad57a148147e8212b6023d64bd8edbc876c",
+        "files": [
+          ".vscode/mcp.json",
+          ".github/copilot-instructions.md"
+        ]
+      },
+      {
+        "repo": "RIZALEON/RCODE",
+        "pr": "https://github.com/RIZALEON/RCODE/pull/11",
+        "merge": "58a14e3a7959afda1b0618d093ceadc182f5ca7f",
+        "files": [
+          ".vscode/mcp.json",
+          ".github/copilot-instructions.md"
+        ]
+      }
+    ],
+    "copilot_coding_agent_mcp": "manual step on github.com: repo Settings > Copilot > Coding agent > MCP configuration",
+    "vercel_projects": [
+      {
+        "project": "rtor-relay-vercel",
+        "domain": "relay.rizal.pw",
+        "main": "4a660af2",
+        "production_deploy": "BTMUq1KRU6aww9btSnfmpRE5fwoS",
+        "state": "success"
+      },
+      {
+        "project": "rzl-api-vercel",
+        "domain": "api.rizal.pw",
+        "main": "e28d6ad5",
+        "production_deploy": "BRXYYbvMXarmzf4AqLijoyygr4cH",
+        "state": "success"
+      }
+    ],
+    "unified_connector": {
+      "path": "~/Desktop/RKLOWD/bridge-mcp-hookup/rmcp-unified-connector/",
+      "tools": 12,
+      "transport": "stdio",
+      "client_config_staged": "~/Desktop/RKLOWD/bridge-mcp-hookup/rmcp-unified-connector/clients/copilot-vscode.mcp.json",
+      "status": "staged; VS Code, Cursor and Claude not installed on the Neo; Gemini config unchanged"
+    },
+    "autotranscrypt": {
+      "canonical": "~/Desktop/RKLOWD/bridge-mcp-hookup/renjin-turbo-unified/state/autotranscrypt.jsonl",
+      "entries": 16,
+      "head_sha256_prefix": "88c3cf8f",
+      "sha256": "d1fbc29bae1d4d7ee7b00749210671d1b692e65115d06c17d16c8bbc529d4568"
+    },
+    "simulated": false,
+    "signed": false,
+    "auto_signed": false,
+    "promoted": false
+  }
 }
