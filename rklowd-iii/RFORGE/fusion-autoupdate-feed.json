@@ -1,0 +1,25 @@
+{
+  "auto_populate": true,
+  "auto_signed": false,
+  "auto_update": true,
+  "dedupe_mode": "sha256-add-only",
+  "fusion_file": "renjin-pure-rzl-fusion.rzl.json",
+  "fusion_sha256": "0a60b53e44aa9db88e10f75d9102b9a7e8b0d340ac102de85cefe863a380033c",
+  "generated_utc": "2027-01-01T03:21:06Z",
+  "promoted": false,
+  "rautosync": true,
+  "schema": "rzl.rautosync.autoupdate.v1",
+  "scrubbed_feed_sha256": "f335fe5fb9cc8715189bb6261340fe63c96f7deb9f510e6a2ca72779fb6fe411",
+  "signed": false,
+  "signing_ref": "FLEET-SHARED-RZL111682",
+  "simulated": false,
+  "spaces": [
+    "https://relay.rizal.pw/health",
+    "https://api.rizal.pw/api/v1/health",
+    "https://rizal.pw/rtor/feed.json",
+    "https://rizal.info/rtor/feed.json",
+    "https://frankensteinrizal.unstoppable.limo/",
+    "https://rizaleon.github.io/RENJIN-CRYPTOBOT-AI/renjin-complete-build/rshell/RSHELL-RENJIN.html"
+  ],
+  "version": "1.0.0-pure-rzl-fusion-20261231"
+}

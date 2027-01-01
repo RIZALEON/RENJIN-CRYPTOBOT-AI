@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RENJIN Pure .RZL Fusion Console</title>
+<style>
+  :root { --bg:#030706; --panel:rgba(7,18,13,.9); --green:#2dff7f; --purple:#b388ff; --amber:#f7c948; --text:#e6fff0; --muted:#8ab89d; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:18px; background:var(--bg); color:var(--text); font-family:var(--mono); }
+  .shell { max-width:1080px; margin:0 auto; padding:18px; border:2px solid var(--green); border-radius:16px; background:var(--panel); box-shadow:0 0 28px rgba(45,255,127,.15); }
+  .badge { background:linear-gradient(135deg,#4b2a99,#7c4dff); color:#fff; padding:3px 9px; border-radius:6px; font-weight:800; }
+  h1 { font-size:1.05rem; margin:0 0 6px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .sub { font-size:.76rem; color:var(--green); margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
+  .card { background:rgba(2,10,7,.85); border:1px solid rgba(45,255,127,.4); border-radius:10px; padding:11px; font-size:.76rem; }
+  .card h3 { margin:0 0 6px; font-size:.82rem; color:var(--purple); }
+  .pill { display:inline-block; padding:1px 6px; border-radius:999px; border:1px solid var(--green); color:var(--green); font-size:.66rem; }
+  .pill.amber { border-color:var(--amber); color:var(--amber); }
+  ul { margin:0; padding-left:16px; color:var(--muted); line-height:1.5; }
+  footer { margin-top:14px; padding-top:10px; border-top:1px dashed rgba(45,255,127,.3); font-size:.7rem; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; }
+</style>
+</head>
+<body>
+<main class="shell">
+  <h1><span class="badge">RENJIN</span> .RZL PURE FUSION CONSOLE</h1>
+  <div class="sub">signing_ref: FLEET-SHARED-RZL111682 · GHOSTKEY pin:p256:7c843e232d28:ACTIVE · v1.0.0-pure-rzl-fusion-20261231</div>
+  <section class="grid">
+    <div class="card">
+      <h3>9 Fused Neo Apps <span class="pill">GREEN</span></h3>
+      <ul>
+        <li>RCODE 1.0 (42.9.79)</li>
+        <li>XRCODE 0.2.8 (0.2.8-devices)</li>
+        <li>RENJIN 0.2.6 (build 16)</li>
+        <li>RMAIL 0.2.1 (20261225)</li>
+        <li>RDRAGON 1.0.6.8 (99)</li>
+        <li>RDRAGON-RMAIL 0.2.2-rmail</li>
+        <li>RTHUNDR 1.2.3 (7)</li>
+        <li>RTOR 0.2.3 · Neo</li>
+        <li>ЯWALET 0.1.4 (:8760)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>6 Online Spaces <span class="pill">HTTP 200</span></h3>
+      <ul>
+        <li>relay.rizal.pw (Vercel)</li>
+        <li>api.rizal.pw (Vercel)</li>
+        <li>rizal.pw (Pages, f335fe5f…)</li>
+        <li>rizal.info (Pages, f335fe5f…)</li>
+        <li>frankensteinrizal.unstoppable.limo</li>
+        <li>RSHELL-RENJIN.html (GitHub Pages)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>4 Devices + 14 RMCP Seats <span class="pill">SYNCED</span></h3>
+      <ul>
+        <li>Neo (42.9.79 · hub+local)</li>
+        <li>iPhone 17e (42.9.80 · 5G+USB)</li>
+        <li>Moto g 5G (vc4373 · :8796)</li>
+        <li>Pixel 3a (42.9.73 · SSH)</li>
+        <li>14 seats: neo, 17e, pixel, moto, wusa, buni, krog, thundr, renjin, rdragon, xrcode, xcode, rvm, terminal</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>AutoUpdate · AutoPopulate · ЯAUTOSYNC <span class="pill amber">GATED</span></h3>
+      <ul>
+        <li>info.rizal.renjin-autoupdate</li>
+        <li>info.rizal.assm-rsync</li>
+        <li>info.rizal.rcode-fleet-autosync</li>
+        <li>info.rizal.rcmp-autotranscript-loopback</li>
+        <li>Google Drive: staged (OAuth reconnect)</li>
+      </ul>
+    </div>
+  </section>
+  <footer>
+    <span>simulated: false · signed: false · auto_signed: false · promoted: false</span>
+    <span>No Cloudflare · No Tailscale · No adb reverse · No RPIPE :8900</span>
+  </footer>
+</main>
+</body>
+</html>

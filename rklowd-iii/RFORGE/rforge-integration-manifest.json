@@ -1,0 +1,62 @@
+{
+  "schema": "rzl.rforge.integration.v1",
+  "version": "1.0.0-rforge-20261231",
+  "generated_utc": "2027-01-01T04:55:00Z",
+  "signing_ref": "FLEET-SHARED-RZL111682",
+  "signing_state": "key-custody-gated",
+  "ghostkey_pin": "pin:p256:7c843e232d28:ACTIVE",
+  "gdrive": {
+    "account": "charlesmarcum@gmail.com",
+    "status": "connected",
+    "rklowd_root_id": "1hjTyS61XZp84pjQtFA6j4XIjNn21hvnw",
+    "rforge_folder_id": "1U3aQnwPnzCtuJsFcfXaQd1N_7tXDLeEg",
+    "rforge_xrcode_folder_id": "1Lyg_PDCLJXjtAlpPaYbLTaxAVNcUrgTl"
+  },
+  "github": {
+    "account": "RIZALEON",
+    "status": "token_invalid_needs_reconnect",
+    "target_mirror_path": "rklowd-iii/RFORGE/",
+    "repos": [
+      "https://github.com/RIZALEON/RENJIN-CRYPTOBOT-AI",
+      "https://github.com/RIZALEON/PROJECTR/tree/shared",
+      "https://github.com/RIZALEON/RCODE/pull/10"
+    ]
+  },
+  "rforge_core": {
+    "RFORGE.html": "2a904be37d35737311fc7d1a10ebc837549b865ae0b58cf3a36eaf123dce61ea",
+    "RFORGE.md": "68199d268d533cb945a020b0532cef5e4745ddc7c92df8854611b378a7e0e522",
+    "serve-rforge.sh": "1fa64b730d474b062dba9ea69df278998f451c05cd3fdc6d4ae1daf9d0f4d9d5"
+  },
+  "rforge_drive_archives": {
+    "ghostmachine-assm-fused-20261220.tar.gz": "d39009472a21128fb239da6f96101daafb289b0bc6da951af56172d4008d574c",
+    "linux-rcode-42.9.50-rvm-rvps.tar.gz": "a8a7d65b300642e16613317751a14e15cd6b7209db4ac9ff683311b43fcf3f33",
+    "rcode-krog-xcode-xrcode-adapter.tar.gz": "b03ea023f2827a379accaf1e93132c82c166fd5e13816231aa5ab24259cd3986",
+    "super-thundr.tar.gz": "ed3b281600045373db81cdd13c2fcf2d3f5de50a2c9b4d5b526be4dfba140d4f",
+    "xrcode-autosign-tutbox-ghostchain.tar.gz": "e85ecfa8630029127f1b436bf9936b6e80735f44d826c69de5b99885cee6b7cf",
+    "rmcp-connector-plugin.tar.gz": "989820a081cbb7edfd7ca7051a82452712fcf8836d6a0ea23369475746f7e2c1"
+  },
+  "new_integrated_bundles": {
+    "renjin-turbo-unified-20261231.tar.gz": "08bbe3bd28bed5294b974b7056314c62bd6cff8e07063dcfd45f3886cd88e539",
+    "renjin-pure-rzl-fusion-20261231.tar.gz": "1eaa7feb2bf3a33f708013bee91fc5905caf19f1b1b2ad04f65e4b1566a0118a",
+    "renjin-pure-rzl-fusion.rzl.json": "0a60b53e44aa9db88e10f75d9102b9a7e8b0d340ac102de85cefe863a380033c",
+    "fusion-autoupdate-feed.json": "ed2dbb47d4f8a19cfce74c6f1609038dbe52f13b35c5f6c465b10281757fab18"
+  },
+  "online_spaces": [
+    "https://relay.rizal.pw/health",
+    "https://api.rizal.pw/api/v1/health",
+    "https://rizal.pw/rtor/feed.json",
+    "https://rizal.info/rtor/feed.json",
+    "https://frankensteinrizal.unstoppable.limo/",
+    "https://rizaleon.github.io/RENJIN-CRYPTOBOT-AI/renjin-complete-build/rshell/RSHELL-RENJIN.html"
+  ],
+  "devices": ["neo", "17e", "moto", "pixel"],
+  "seats": [
+    "neo", "17e", "pixel", "moto", "wusa",
+    "buni", "krog", "thundr", "renjin", "rdragon",
+    "xrcode", "xcode", "rvm", "terminal"
+  ],
+  "simulated": false,
+  "signed": false,
+  "auto_signed": false,
+  "promoted": false
+}

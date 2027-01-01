@@ -1,0 +1,235 @@
+{
+  "apps": [
+    {
+      "app": "RCODE.app",
+      "build": "42.9.79",
+      "bundle_id": "info.rizal.rcode",
+      "info_plist_sha256": "9547ea2c4baccddf8ba5916ce3b455170f2c5961bbc7fa2b1ec352c58605b0ab",
+      "present": true,
+      "version": "1.0"
+    },
+    {
+      "app": "XRCODE.app",
+      "build": "0.2.8-devices",
+      "bundle_id": "pw.rizal.xrcode",
+      "info_plist_sha256": "53a6d151820255895933bbf0b45828baa6134b4dd04bea2657179085415885ff",
+      "present": true,
+      "version": "0.2.8"
+    },
+    {
+      "app": "RENJIN.app",
+      "build": "16",
+      "bundle_id": "info.rizalward.renjin.cryptobot",
+      "info_plist_sha256": "ff90b95d4abd7c300697e7edb9a23b00f995d615970d5b7159826dcf8b464d66",
+      "present": true,
+      "version": "0.2.6"
+    },
+    {
+      "app": "RMAIL.app",
+      "build": "20261225",
+      "bundle_id": "info.rizal.rmail.xcode",
+      "info_plist_sha256": "c83f48d3ca2c56ad224dadcb8acaa95c6203f5c969514ca0860a16ff2fcf9d4b",
+      "present": true,
+      "version": "0.2.1"
+    },
+    {
+      "app": "RDRAGON.app",
+      "build": "99",
+      "bundle_id": "info.rizal.dragonskull",
+      "info_plist_sha256": "9d5e854f307dc4acd0b331bce267824e0036e6e661a2a286f8aea94277cb6cf9",
+      "present": true,
+      "version": "1.0.6.8"
+    },
+    {
+      "app": "RDRAGON-RMAIL.app",
+      "build": "20261105.rmail",
+      "bundle_id": "info.rizal.rdragon.rmail",
+      "info_plist_sha256": "24d04aa35492fc9ac705088f622e4d5484cd134ff43c78a27f4a536e91ec2b1b",
+      "present": true,
+      "version": "0.2.2-rmail"
+    },
+    {
+      "app": "RTHUNDR.app",
+      "build": "7",
+      "bundle_id": "info.rizal.rthundr",
+      "info_plist_sha256": "0ade6cda8d34efeb8892cf4abc6dcdedb15915520c76f5e4e877af9e2b6af02a",
+      "present": true,
+      "version": "1.2.3"
+    },
+    {
+      "app": "RTOR.app",
+      "build": "neo-live",
+      "bundle_id": "info.rizal.rtor.mac",
+      "present": true,
+      "version": "0.2.3"
+    },
+    {
+      "app": "RWALET-8760",
+      "build": "neo-live",
+      "bundle_id": "info.rizal.rwallet-8760",
+      "present": true,
+      "version": "0.1.4"
+    }
+  ],
+  "auto_signed": false,
+  "devices": [
+    {
+      "build": "42.9.79",
+      "role": "hub+local+online",
+      "seat": "neo",
+      "services": [
+        "rwallet:8760",
+        "rmcp:8765",
+        "relay:8799",
+        "webseed:8977",
+        "webtorrent:8978",
+        "kubo:0.36.0"
+      ]
+    },
+    {
+      "build": "42.9.80",
+      "role": "ios+5g+usb",
+      "seat": "17e",
+      "services": [
+        "rmcp-17e-relay-1.1.0",
+        "rpipe-poller",
+        "buni-ui"
+      ]
+    },
+    {
+      "build": "vc4373",
+      "role": "android+usb",
+      "seat": "moto",
+      "services": [
+        "ud-keepalive:8796",
+        "rweb-sync-handler"
+      ]
+    },
+    {
+      "build": "42.9.73",
+      "role": "ubuntu+ssh",
+      "seat": "pixel",
+      "services": [
+        "rweb-poll-handler",
+        "feed-parity"
+      ]
+    }
+  ],
+  "generated_utc": "2027-01-01T03:21:06Z",
+  "ghostkey_pin": "pin:p256:7c843e232d28:ACTIVE",
+  "integration_targets": {
+    "github_rmcp_local": "HANDOFFS/RCODE-PR10-20261230/renjin-pure-rzl-fusion",
+    "online_stage": "HANDOFFS/ONLINE-SPACES-STAGE-20261231/renjin-pure-rzl-fusion",
+    "rklowd_desktop": "Desktop/RKLOWD/RENJIN-PURE-RZL-FUSION-20261231",
+    "rklowd_google_drive": "staged-awaiting-gdrive-oauth",
+    "rvm_rklowd": "Documents/\u042fLAB/RKLOWD/RVM-TURBO/renjin-pure-rzl-fusion",
+    "xrcode": "Desktop/RKLOWD/HANDOFFS-XRCODE-0.2.9-devices-20261223/renjin-pure-rzl-fusion"
+  },
+  "promoted": false,
+  "rautosync": {
+    "auto_populate_mode": "add-only-deduped-sha256",
+    "auto_promote_weights": false,
+    "autotranscrypt_launchd": "info.rizal.rcmp-autotranscript-loopback",
+    "autoupdate_launchd": "info.rizal.renjin-autoupdate",
+    "fleet_autosync_launchd": "info.rizal.rcode-fleet-autosync",
+    "rsync_launchd": "info.rizal.assm-rsync"
+  },
+  "schema": "rzl.pure.fusion.v1",
+  "scrubbed_feed_sha256": "f335fe5fb9cc8715189bb6261340fe63c96f7deb9f510e6a2ca72779fb6fe411",
+  "seats": [
+    "neo",
+    "17e",
+    "pixel",
+    "moto",
+    "wusa",
+    "buni",
+    "krog",
+    "thundr",
+    "renjin",
+    "rdragon",
+    "xrcode",
+    "xcode",
+    "rvm",
+    "terminal"
+  ],
+  "signed": false,
+  "signing_ref": "FLEET-SHARED-RZL111682",
+  "signing_state": "key-custody-gated",
+  "simulated": false,
+  "sources": [
+    {
+      "bytes": 20436,
+      "key": "renjin_turbo",
+      "name": "renjin_turbo.py",
+      "present": true,
+      "sha256": "c05a28a50daff0800a11a332ee6b967b637f36b76d61698cd8070685c4ace1fd"
+    },
+    {
+      "bytes": 24820,
+      "key": "rmcp_connector",
+      "name": "rmcp_connector.py",
+      "present": true,
+      "sha256": "79c1464f3f7f72110abeb06d9549590886bec5dfc06262cac08e139e4366067c"
+    },
+    {
+      "bytes": 6851,
+      "key": "rmcp_mcp_server",
+      "name": "mcp_server.py",
+      "present": true,
+      "sha256": "e59f12098e3426011e40ec858e2af2ce4d144ddcd21392cc18e421c6b0351973"
+    },
+    {
+      "bytes": 50525,
+      "key": "rcode_pr10_poller",
+      "name": "RmcpRelayPoller.swift",
+      "present": true,
+      "sha256": "d0685288d6a8c83e571dc74ad7e4d3b2d921610066d16a44b61c54a437b30418"
+    },
+    {
+      "bytes": 98181,
+      "key": "rcode_pr10_contentview",
+      "name": "ContentView.swift",
+      "present": true,
+      "sha256": "c6bded499073921a72d453a92ef7eb25f4e5c19d55c513490891ddd323f6901b"
+    }
+  ],
+  "spaces": [
+    {
+      "host": "vercel",
+      "id": "relay",
+      "role": "24/7 Bearer command relay",
+      "url": "https://relay.rizal.pw/health"
+    },
+    {
+      "host": "vercel",
+      "id": "api",
+      "role": "Unified RTOR/RMAIL/autotranscript API",
+      "url": "https://api.rizal.pw/api/v1/health"
+    },
+    {
+      "host": "github-pages",
+      "id": "rizal_pw",
+      "role": "Primary scrubbed feed",
+      "url": "https://rizal.pw/rtor/feed.json"
+    },
+    {
+      "host": "github-pages",
+      "id": "rizal_info",
+      "role": "Secondary scrubbed feed",
+      "url": "https://rizal.info/rtor/feed.json"
+    },
+    {
+      "host": "ipfs-limo",
+      "id": "unstoppable_limo",
+      "role": "Verified .limo gateway mirror",
+      "url": "https://frankensteinrizal.unstoppable.limo/"
+    },
+    {
+      "host": "github-pages",
+      "id": "rshell_renjin",
+      "role": "One-file pure .RZL shell + model",
+      "url": "https://rizaleon.github.io/RENJIN-CRYPTOBOT-AI/renjin-complete-build/rshell/RSHELL-RENJIN.html"
+    }
+  ],
+  "version": "1.0.0-pure-rzl-fusion-20261231"
+}

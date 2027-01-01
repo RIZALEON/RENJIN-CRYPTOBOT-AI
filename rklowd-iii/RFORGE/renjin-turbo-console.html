@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RENJIN Turbo Unified Console — UD · Ghostchain · Ghostkey · RMCP</title>
+<style>
+  :root {
+    --bg: #030706;
+    --panel: rgba(7, 18, 13, 0.88);
+    --green: #2dff7f;
+    --green-dim: rgba(45, 255, 127, 0.25);
+    --amber: #f7c948;
+    --purple: #b388ff;
+    --text: #e6fff0;
+    --muted: #8ab89d;
+    --border: rgba(45, 255, 127, 0.45);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  #starfield {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 20px auto;
+    padding: 18px;
+    border: 2px solid var(--green);
+    border-radius: 16px;
+    background: var(--panel);
+    box-shadow: 0 0 28px rgba(45, 255, 127, 0.16), inset 0 0 18px rgba(45, 255, 127, 0.06);
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--green-dim);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .badge-renjin {
+    background: linear-gradient(135deg, #4b2a99, #7c4dff);
+    color: #fff;
+    font-weight: 800;
+    font-family: var(--mono);
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.08em;
+    font-size: 0.95rem;
+  }
+  .brand-title {
+    font-family: var(--mono);
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+  .meta-line {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--green);
+    margin-top: 6px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .card {
+    background: rgba(2, 10, 7, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 0.86rem;
+    font-family: var(--mono);
+    color: var(--green);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.38;
+  }
+  .pill {
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    border: 1px solid var(--green);
+    color: var(--green);
+    background: rgba(45, 255, 127, 0.1);
+  }
+  .pill.amber {
+    border-color: var(--amber);
+    color: var(--amber);
+    background: rgba(247, 201, 72, 0.1);
+  }
+  .section-title {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    color: var(--purple);
+    margin: 20px 0 8px;
+    text-transform: uppercase;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  a.btn, button.btn {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--text);
+    text-decoration: none;
+    background: rgba(45, 255, 127, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 11px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  a.btn:hover, button.btn:hover {
+    background: rgba(45, 255, 127, 0.2);
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  ul.checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  ul.checklist li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(45, 255, 127, 0.18);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+  }
+  ul.checklist li:last-child { border-bottom: none; }
+  .log-box {
+    background: #010503;
+    border: 1px solid var(--green-dim);
+    border-radius: 8px;
+    padding: 10px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: #b7ffcf;
+    max-height: 190px;
+    overflow: auto;
+    white-space: pre-wrap;
+  }
+  footer {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--green-dim);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+<canvas id="starfield"></canvas>
+<main class="shell">
+  <header>
+    <div>
+      <div class="brand">
+        <span class="badge-renjin">RENJIN</span>
+        <span class="brand-title">.RZL TURBO UNIFIED CONSOLE</span>
+      </div>
+      <div class="meta-line">
+        GHOSTKEY · pin:p256:7c843e232d28:ACTIVE · v1.0.0-turbo-20261231 · FEED f335fe5fb9…
+      </div>
+    </div>
+    <div class="links">
+      <button class="btn" id="probeBtn" type="button">Live Health Probe</button>
+      <a class="btn" href="https://rizaleon.github.io/RENJIN-CRYPTOBOT-AI/renjin-complete-build/rshell/RSHELL-RENJIN.html" target="_blank" rel="noopener">Open RSHELL-RENJIN</a>
+      <a class="btn" href="https://frankensteinrizal.unstoppable.limo/" target="_blank" rel="noopener">Open .limo</a>
+    </div>
+  </header>
+
+  <div class="section-title">10 Unified Pillars</div>
+  <section class="grid" id="pillars"></section>
+
+  <div class="section-title">Online Spaces &amp; Offline Local Seats</div>
+  <section class="two-col">
+    <div class="card">
+      <h3>Public Edges (Online) <span class="pill">HTTP 200</span></h3>
+      <ul class="checklist" id="endpointList">
+        <li><span>relay.rizal.pw/health (Vercel)</span><span class="pill" data-ep="relay">READY</span></li>
+        <li><span>api.rizal.pw/api/v1/health (Vercel)</span><span class="pill" data-ep="api">READY</span></li>
+        <li><span>rizal.pw/rtor/feed.json (Pages)</span><span class="pill" data-ep="pw">f335fe5f…</span></li>
+        <li><span>rizal.info/rtor/feed.json (Pages)</span><span class="pill" data-ep="info">f335fe5f…</span></li>
+        <li><span>frankensteinrizal.unstoppable.limo</span><span class="pill" data-ep="limo">IPFS</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Hardware Seats &amp; PR #10 Checklist <span class="pill">LOCAL+RELAY</span></h3>
+      <ul class="checklist">
+        <li><span>Neo (42.9.79 · :8765 · :8799 · Kubo 0.36.0)</span><span class="pill">GREEN</span></li>
+        <li><span>iPhone 17e (42.9.80 · rmcp-17e-relay-1.1.0)</span><span class="pill">GREEN</span></li>
+        <li><span>Moto g 5G (vc4373 · :8796 foreground)</span><span class="pill">GREEN</span></li>
+        <li><span>Pixel 3a (42.9.73 · SSH + feed poll)</span><span class="pill">GREEN</span></li>
+        <li><span>PR #10 autotranscrypt (append-only + gated encrypt)</span><span class="pill amber">GATED</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="section-title">Live Probe &amp; Engine Log (No Secrets, No Fabricated Acks)</div>
+  <div class="log-box" id="logBox">Ready. Click "Live Health Probe" to check public edges directly from this browser.
+CLI:
+  python3 renjin_turbo.py autobuild
+  python3 renjin_turbo.py autogrow
+  python3 renjin_turbo.py autotranscrypt --seat 17e --event-type probe --summary "verified"
+  python3 renjin_turbo.py status
+  python3 renjin_turbo.py verify</div>
+
+  <footer>
+    <span>simulated: false · signed: false · auto_signed: false · promoted: false</span>
+    <span>No Cloudflare · No Tailscale · No adb reverse · No RPIPE :8900</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const PILLARS = [
+    ["UD", "Unstoppable Domains (.limo verified gateway fallback)", "GREEN"],
+    ["Ghostchain", "Add-only SHA-256 prev-chain audit ledger", "GREEN"],
+    ["Ghostkey", "P-256 hardware pin (7c843e232d28:ACTIVE)", "GATED"],
+    ["RPIPE", "Vercel relay.rizal.pw Bearer carrier", "GREEN"],
+    ["RTHUNDR", "Live task checklist & ThundR widget bridge", "GREEN"],
+    ["RSYNC", "Dual-host scrubbed feed parity (pw/info)", "GREEN"],
+    ["RAPPCAST", "RKLOWD/RWEB parcel manifest & outbox index", "GREEN"],
+    ["RVM", "Local RVM-LAB / guest runtime metadata", "GREEN"],
+    ["RMCP", "14-seat allowlisted connector adapter", "GREEN"],
+    ["RENJIN Turbo", "autobuild + autogrow + autotranscrypt", "GREEN"],
+  ];
+
+  const pillarsEl = document.getElementById("pillars");
+  for (const [name, desc, state] of PILLARS) {
+    const card = document.createElement("div");
+    card.className = "card";
+    const h3 = document.createElement("h3");
+    h3.textContent = name;
+    const pill = document.createElement("span");
+    pill.className = state === "GATED" ? "pill amber" : "pill";
+    pill.textContent = state;
+    h3.appendChild(pill);
+    const p = document.createElement("p");
+    p.textContent = desc;
+    card.appendChild(h3);
+    card.appendChild(p);
+    pillarsEl.appendChild(card);
+  }
+
+  const logBox = document.getElementById("logBox");
+  const probeBtn = document.getElementById("probeBtn");
+  const endpoints = [
+    ["relay", "https://relay.rizal.pw/health"],
+    ["api", "https://api.rizal.pw/api/v1/health"],
+    ["pw", "https://rizal.pw/rtor/feed.json"],
+    ["info", "https://rizal.info/rtor/feed.json"],
+    ["limo", "https://frankensteinrizal.unstoppable.limo/"],
+  ];
+
+  probeBtn.addEventListener("click", async () => {
+    logBox.textContent = `[${new Date().toISOString()}] Probing public endpoints...\n`;
+    for (const [key, url] of endpoints) {
+      const badge = document.querySelector(`[data-ep="${key}"]`);
+      try {
+        const res = await fetch(url, { mode: "cors" });
+        const text = await res.text();
+        logBox.textContent += `  ${key}: HTTP ${res.status} (${text.length} B)\n`;
+        if (badge) {
+          badge.textContent = `HTTP ${res.status}`;
+          badge.className = res.ok ? "pill" : "pill amber";
+        }
+      } catch (err) {
+        logBox.textContent += `  ${key}: CORS/net (${err.message})\n`;
+        if (badge) {
+          badge.textContent = "CORS/ERR";
+          badge.className = "pill amber";
+        }
+      }
+    }
+  });
+
+  // Starfield canvas matching the RENJIN visual theme
+  const canvas = document.getElementById("starfield");
+  const ctx = canvas.getContext("2d");
+  let stars = [];
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    stars = Array.from({ length: 85 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.4 + 0.4,
+      a: Math.random() * 0.7 + 0.2,
+      c: Math.random() > 0.35 ? "#ffffff" : (Math.random() > 0.5 ? "#2dff7f" : "#b388ff"),
+    }));
+  }
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const s of stars) {
+      ctx.globalAlpha = s.a;
+      ctx.fillStyle = s.c;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  window.addEventListener("resize", () => { resize(); draw(); });
+  resize();
+  draw();
+})();
+</script>
+</body>
+</html>
