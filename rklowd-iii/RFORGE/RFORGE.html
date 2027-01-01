@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RFORGE — RMCP · RCODE · RENJIN · RVM Hub</title>
+<style>
+  :root {
+    --bg: #070a10;
+    --panel: #0f1522;
+    --panel-2: #141c2e;
+    --border: #222e47;
+    --text: #e6edf7;
+    --muted: #93a4c3;
+    --accent: #53b3ff;
+    --accent-2: #6ee7b7;
+    --warn: #fbbf24;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at 18% 12%, #13203b 0%, var(--bg) 48%),
+                radial-gradient(circle at 86% 82%, #10242c 0%, var(--bg) 52%);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 18px 64px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    color: #fff;
+  }
+  .brand p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .badge {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--accent-2);
+  }
+  .badge.offline { color: var(--accent); }
+  .badge.warn { color: var(--warn); }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 18px;
+  }
+  .search {
+    flex: 1 1 260px;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    outline: none;
+  }
+  .search:focus { border-color: var(--accent); }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 0.82rem;
+    font-family: var(--mono);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip:hover { color: var(--text); border-color: var(--accent); }
+  .chip.active {
+    background: rgba(83, 179, 255, 0.15);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: rgba(15, 21, 34, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(83, 179, 255, 0.12);
+    color: var(--accent);
+    border: 1px solid rgba(83, 179, 255, 0.25);
+  }
+  .perm {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+  .perm.warn { color: var(--warn); }
+  .card h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #fff;
+  }
+  .card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    flex: 1;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .btn {
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn.primary {
+    background: rgba(83, 179, 255, 0.18);
+    border-color: rgba(83, 179, 255, 0.45);
+    color: #fff;
+  }
+  .btn:hover { border-color: var(--accent); }
+
+  section.local-serve {
+    margin-top: 28px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  section.local-serve h2 {
+    margin: 0 0 8px;
+    font-size: 1.08rem;
+  }
+  section.local-serve p {
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .cmd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #080c14;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    color: var(--accent-2);
+    word-break: break-all;
+  }
+  footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #17233a;
+    color: #fff;
+    border: 1px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>RFORGE</h1>
+      <p>Unified offline-ready hub for <strong>RMCP</strong> · <strong>RCODE</strong> · <strong>RENJIN</strong> · <strong>RVM</strong> · <strong>RKLOWD</strong></p>
+    </div>
+    <div class="badges">
+      <span class="badge">SELF-CONTAINED HTML</span>
+      <span class="badge offline" id="modeBadge">CHECKING MODE…</span>
+      <span class="badge">UPDATED 2026-12-31</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input id="search" class="search" type="search" placeholder="Filter links (e.g. RMCP, RCODE, RENJIN, RVM, Drive, GitHub, 17e)…" />
+    <div class="filters" id="filters">
+      <button class="chip active" data-cat="ALL">ALL</button>
+      <button class="chip" data-cat="GITHUB">GITHUB</button>
+      <button class="chip" data-cat="DRIVE">DRIVE</button>
+      <button class="chip" data-cat="RMCP">RMCP</button>
+      <button class="chip" data-cat="RCODE">RCODE</button>
+      <button class="chip" data-cat="RENJIN">RENJIN</button>
+      <button class="chip" data-cat="RVM">RVM</button>
+    </div>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="local-serve">
+    <h2>Serve Locally From Any Device</h2>
+    <p>This single file has zero external dependencies — open <code>RFORGE.html</code> directly from Files / Finder / browser, or serve the folder locally on loopback:</p>
+    <div class="cmd-row">
+      <code>python3 -m http.server 8787 --bind 127.0.0.1</code>
+      <button class="btn" data-copy="python3 -m http.server 8787 --bind 127.0.0.1">Copy</button>
+    </div>
+    <div class="cmd-row">
+      <code>sh serve-rforge.sh</code>
+      <button class="btn" data-copy="sh serve-rforge.sh">Copy</button>
+    </div>
+    <div class="cmd-row">
+      <code>http://127.0.0.1:8787/RFORGE.html</code>
+      <button class="btn" data-copy="http://127.0.0.1:8787/RFORGE.html">Copy</button>
+    </div>
+  </section>
+
+  <footer>
+    <span>RFORGE · Unsigned add-only index · No tokens, LAN IPs, UDIDs, or serials embedded</span>
+    <span id="hostInfo">Origin: local</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const ITEMS = [
+  {
+    title: "RENJIN-CRYPTOBOT-AI (GitHub Repo)",
+    cat: ["GITHUB", "RENJIN", "RKLOWD"],
+    perm: "Public",
+    desc: "Primary public repository carrying rklowd-iii/, rforge-integrated/, SYNC.md, SHARED-SPACE.md, and RFORGE.",
+    url: "https://github.com/RIZALEON/RENJIN-CRYPTOBOT-AI"
+  },
+  {
+    title: "RFORGE Live Page (GitHub Pages)",
+    cat: ["GITHUB", "RENJIN", "RFORGE"],
+    perm: "Public",
+    desc: "Mirrored GitHub Pages site for RENJIN-CRYPTOBOT-AI (and RFORGE hub when pushed to main).",
+    url: "https://rizaleon.github.io/RENJIN-CRYPTOBOT-AI/"
+  },
+  {
+    title: "RKLOWD (Google Drive Root Folder)",
+    cat: ["DRIVE", "RKLOWD"],
+    perm: "Drive",
+    desc: "Top-level Google Drive RKLOWD folder housing RFORGE, RKLOWD-RBRIDGE-DROPBOX, and device packages.",
+    url: "https://drive.google.com/drive/folders/1hjTyS61XZp84pjQtFA6j4XIjNn21hvnw"
+  },
+  {
+    title: "RKLOWD/RFORGE (Google Drive Folder)",
+    cat: ["DRIVE", "RFORGE", "RVM", "RCODE"],
+    perm: "Drive",
+    desc: "Canonical Drive RFORGE folder holding RFORGE.html, RFORGE.md, archives, and SHA-256 manifests.",
+    url: "https://drive.google.com/drive/folders/1U3aQnwPnzCtuJsFcfXaQd1N_7tXDLeEg"
+  },
+  {
+    title: "17e–Neo–Vercel–RCODE–RVM Closeout Checklist",
+    cat: ["DRIVE", "RCODE", "RVM", "RMCP"],
+    perm: "Link-shared (review role)",
+    warn: true,
+    desc: "2026-12-30 unsigned closeout checklist, lock eea71451 rules, PR #10 ref, and 2026-12-31 update log.",
+    url: "https://docs.google.com/document/d/177gQDGtT5iCjLtYN-2Vj2iq2gdOH6swihUQjx6bJ6TI/edit"
+  },
+  {
+    title: "RMCP-17E-RELAY-POLLER-20261230",
+    cat: ["DRIVE", "RMCP", "RCODE"],
+    perm: "Link-shared (review role)",
+    warn: true,
+    desc: "Staged relay poller archive, MANIFEST.json, README.md, and SHA256SUMS.txt.",
+    url: "https://drive.google.com/drive/folders/1e3Wc4sNj0fGdkuUPxDw2GgLeMLQbpunw"
+  },
+  {
+    title: "RMCP_17E_ROOT_CAUSE_FIX_20261231.md",
+    cat: ["DRIVE", "RMCP", "RCODE"],
+    perm: "Link-shared (review role)",
+    warn: true,
+    desc: "Root-cause analysis and remediation for blocked op, filename mismatch, and spool path alignment.",
+    url: "https://docs.google.com/document/d/15AP7VM2Tt0ofu3CvlCP2VJmWAbhBkVrS/edit"
+  },
+  {
+    title: "RMCP + RENJIN + iPhone 17e Integration Blueprint",
+    cat: ["DRIVE", "RMCP", "RENJIN"],
+    perm: "Owner-only",
+    warn: true,
+    desc: "Google Site blueprint tying together RMCP, RENJIN, and iPhone 17e. Share in Drive to grant others access.",
+    url: "https://drive.google.com/file/d/1DCbp9eWdAZX2aZmfWj_3JVAgpG1hodAj/view"
+  },
+  {
+    title: "RKLOWD-RBRIDGE-DROPBOX/space (RMCP Gemini Bridge)",
+    cat: ["DRIVE", "RMCP"],
+    perm: "Link-shared (review role)",
+    warn: true,
+    desc: "gemini_rmcp_bridge.py, manifest, and README for the 5 read-only / 3 add-only Drive bridge ops.",
+    url: "https://drive.google.com/drive/folders/1690CL2AJdXlW75W1nvpGZmCr8Il0INyP"
+  },
+  {
+    title: "RWEB-DRIVE-OUTBOX",
+    cat: ["DRIVE", "RMCP", "RVM"],
+    perm: "Link-shared (review role)",
+    warn: true,
+    desc: "Redacted receipt bundle drop folder for RZL-GREEN/1 verification and readbacks.",
+    url: "https://drive.google.com/drive/folders/1laLwE31ZGZ_n7aWfi4s8913iforpADLh"
+  },
+  {
+    title: "RKLOWD RENJIN LOG",
+    cat: ["DRIVE", "RENJIN"],
+    perm: "Drive",
+    desc: "Spreadsheet log for RKLOWD and RENJIN state tracking.",
+    url: "https://docs.google.com/spreadsheets/d/1OW5UVy7FXjkdvMvO_xhGlaez0bHAy4Mtnecey8lq-hQ/edit"
+  },
+  {
+    title: "PROJECTR (shared branch)",
+    cat: ["GITHUB", "RENJIN"],
+    perm: "Public",
+    desc: "Companion shared branch mirroring RENJIN builds, templates, and ThundR doorway.",
+    url: "https://github.com/RIZALEON/PROJECTR/tree/shared"
+  },
+  {
+    title: "RCODE Draft PR #10",
+    cat: ["GITHUB", "RCODE", "RMCP"],
+    perm: "Repo access required",
+    warn: true,
+    desc: "Branch rmcp-17e-relay-poller-20261230 (commit b00d63c). Requires RIZALEON/RCODE repo access.",
+    url: "https://github.com/RIZALEON/RCODE/pull/10"
+  },
+  {
+    title: "Shared Muse Space (RENJIN R:> Shell)",
+    cat: ["RENJIN", "RVM"],
+    perm: "Shared link",
+    desc: "Meta page / source of truth listed in SHARED-SPACE.md and SYNC.md.",
+    url: "https://muse.ai/s/renjin-rshell-ai-cryptobot-model-xzxd6xwxk4xh0kixl/v7F4tgHge0UBFG4BUIRXNJCGxGKZPRZrTJpNpBf9qMM"
+  }
+];
+
+const grid = document.getElementById("grid");
+const search = document.getElementById("search");
+const filters = document.getElementById("filters");
+const toast = document.getElementById("toast");
+let activeCat = "ALL";
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 1600);
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast("Copied to clipboard"));
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast("Copied to clipboard");
+  }
+}
+
+function render() {
+  const q = search.value.trim().toLowerCase();
+  grid.innerHTML = "";
+  ITEMS.forEach(item => {
+    const matchesCat = activeCat === "ALL" || item.cat.includes(activeCat);
+    const hay = (item.title + " " + item.desc + " " + item.cat.join(" ") + " " + item.url).toLowerCase();
+    const matchesQ = !q || hay.includes(q);
+    if (!matchesCat || !matchesQ) return;
+
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="tag">${item.cat.join(" · ")}</span>
+        <span class="perm ${item.warn ? "warn" : ""}">${item.perm}</span>
+      </div>
+      <h2>${item.title}</h2>
+      <p>${item.desc}</p>
+      <div class="actions">
+        <a class="btn primary" href="${item.url}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+        <button class="btn" type="button" data-copy="${item.url}">Copy Link</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+filters.addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  activeCat = btn.dataset.cat;
+  render();
+});
+
+search.addEventListener("input", render);
+
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-copy]");
+  if (!btn) return;
+  copyText(btn.dataset.copy);
+});
+
+const modeBadge = document.getElementById("modeBadge");
+const hostInfo = document.getElementById("hostInfo");
+const isLocal = location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost";
+modeBadge.textContent = isLocal ? "LOCAL SERVE / OFFLINE OK" : (navigator.onLine ? "ONLINE" : "OFFLINE");
+hostInfo.textContent = "Origin: " + (location.protocol === "file:" ? "file:// (device-local)" : location.origin);
+
+render();
+</script>
+</body>
+</html>
