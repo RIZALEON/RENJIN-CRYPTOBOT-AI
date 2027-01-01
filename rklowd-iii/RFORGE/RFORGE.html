@@ -304,6 +304,69 @@
 <script>
 const ITEMS = [
   {
+    title: "RMCP canonical endpoint (relay /api/mcp)",
+    cat: ["RMCP", "RWEB"],
+    perm: "Bearer auth (POST only)",
+    desc: "Canonical RMCP JSON-RPC endpoint rklowd-rmcp-bridge. GET returns 405; unauthenticated POST returns 401. Token env RMCP_RPIPE_TOKEN (never embedded).",
+    url: "https://relay.rizal.pw/api/mcp"
+  },
+  {
+    title: "RMCP alias /api/rmcp (same handler as /api/mcp)",
+    cat: ["RMCP", "RWEB"],
+    perm: "Bearer auth (POST only)",
+    desc: "Backward-compatible alias added by rtor-relay-vercel PR #2 (merge 4a660af2). Same auth as /api/mcp.",
+    url: "https://relay.rizal.pw/api/rmcp"
+  },
+  {
+    title: "GitHub Copilot + RMCP: RENJIN-CRYPTOBOT-AI PR #3",
+    cat: ["GITHUB", "RMCP"],
+    perm: "Public",
+    desc: "Merged d83d0b48: .vscode/mcp.json registers rklowd-rmcp, Copilot instructions, rmcp-connector plugin forwards to /api/mcp with RMCP_RPIPE_TOKEN (RMCP_RELAY_TOKEN fallback).",
+    url: "https://github.com/RIZALEON/RENJIN-CRYPTOBOT-AI/pull/3"
+  },
+  {
+    title: "GitHub Copilot + RMCP: rtor-relay-vercel PR #2",
+    cat: ["GITHUB", "RMCP"],
+    perm: "Repo access required",
+    desc: "Merged 4a660af2: Copilot MCP registration, Copilot instructions, and the /api/rmcp alias on relay.rizal.pw.",
+    url: "https://github.com/RIZALEON/rtor-relay-vercel/pull/2"
+  },
+  {
+    title: "GitHub Copilot + RMCP: rzl-api-vercel PR #1",
+    cat: ["GITHUB", "RMCP"],
+    perm: "Repo access required",
+    desc: "Merged e28d6ad5: Copilot MCP registration (.vscode/mcp.json) and Copilot instructions on api.rizal.pw.",
+    url: "https://github.com/RIZALEON/rzl-api-vercel/pull/1"
+  },
+  {
+    title: "GitHub Copilot + RMCP: RCODE PR #11",
+    cat: ["GITHUB", "RCODE", "RMCP"],
+    perm: "Repo access required",
+    desc: "Merged 58a14e3a: Copilot MCP registration (.vscode/mcp.json) and Copilot instructions in RIZALEON/RCODE.",
+    url: "https://github.com/RIZALEON/RCODE/pull/11"
+  },
+  {
+    title: "Vercel project rtor-relay-vercel (relay.rizal.pw)",
+    cat: ["RMCP", "RWEB"],
+    perm: "Vercel team rizaleon",
+    desc: "Hosts the canonical RMCP endpoint and the RTOR relay. Production deploy BTMUq1KRU6aww9btSnfmpRE5fwoS from main 4a660af2.",
+    url: "https://vercel.com/rizaleon/rtor-relay-vercel"
+  },
+  {
+    title: "Vercel project rzl-api-vercel (api.rizal.pw)",
+    cat: ["RWEB"],
+    perm: "Vercel team rizaleon",
+    desc: "RWEB API lane. Production deploy BRXYYbvMXarmzf4AqLijoyygr4cH from main e28d6ad5.",
+    url: "https://vercel.com/rizaleon/rzl-api-vercel"
+  },
+  {
+    title: "RMCP unified connector (12 tools, Neo stdio)",
+    cat: ["RMCP"],
+    perm: "Neo local",
+    desc: "~/Desktop/RKLOWD/bridge-mcp-hookup/rmcp-unified-connector/. Copilot/VS Code client config staged at clients/copilot-vscode.mcp.json (VS Code, Cursor and Claude not installed on the Neo).",
+    url: "rforge-integration-manifest.json"
+  },
+  {
     title: "RENJIN-CRYPTOBOT-AI (GitHub Repo)",
     cat: ["GITHUB", "RENJIN", "RKLOWD"],
     perm: "Public",
